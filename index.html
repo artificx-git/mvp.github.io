@@ -1,0 +1,2076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARTIFICX — Manufacturing Intelligence Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#ffffff;
+  --bg-2:#f8fafc;
+  --bg-3:#f1f5f9;
+  --bg-4:#e8edf5;
+  --steel-dark:#0f172a;
+  --steel-mid:#1e293b;
+  --steel-soft:#334155;
+  --primary:#1e40af;
+  --primary-light:#3b82f6;
+  --primary-dim:rgba(59,130,246,0.08);
+  --primary-border:rgba(59,130,246,0.2);
+  --amber:#d97706;
+  --amber-light:#f59e0b;
+  --amber-dim:rgba(217,119,6,0.08);
+  --amber-border:rgba(217,119,6,0.2);
+  --green:#059669;
+  --green-light:#10b981;
+  --green-dim:rgba(5,150,105,0.08);
+  --green-border:rgba(5,150,105,0.2);
+  --red:#dc2626;
+  --red-dim:rgba(220,38,38,0.08);
+  --cyan:#0891b2;
+  --cyan-dim:rgba(8,145,178,0.08);
+  --purple:#7c3aed;
+  --purple-dim:rgba(124,58,237,0.08);
+  --orange:#ea580c;
+  --orange-dim:rgba(234,88,12,0.08);
+  --azure:#0078d4;
+  --azure-dim:rgba(0,120,212,0.08);
+  --text-1:#0f172a;
+  --text-2:#475569;
+  --text-3:#94a3b8;
+  --border:#e2e8f0;
+  --border-strong:#cbd5e1;
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md:0 4px 16px rgba(0,0,0,0.08);
+  --shadow-lg:0 12px 40px rgba(0,0,0,0.1);
+  --font-display:'Syne',sans-serif;
+  --font-body:'Inter',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+  --radius:8px;
+  --radius-lg:12px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text-1);overflow-x:hidden;}
+
+/* ── NAV ── */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:56px;background:rgba(255,255,255,0.97);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  box-shadow:var(--shadow-sm);
+  display:flex;align-items:center;padding:0 28px;
+}
+.nav-logo{display:flex;align-items:center;gap:10px;margin-right:32px;text-decoration:none;}
+.nav-logo-icon{
+  width:34px;height:34px;background:var(--primary);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-size:16px;font-weight:800;color:#fff;
+  box-shadow:0 2px 8px rgba(30,64,175,0.3);
+}
+.nav-logo-name{font-family:var(--font-display);font-size:20px;font-weight:800;letter-spacing:0.04em;color:var(--text-1);}
+.nav-logo-name span{color:var(--primary);}
+.nav-tabs{display:flex;gap:0;overflow-x:auto;}
+.nav-tab{
+  padding:0 14px;height:56px;display:flex;align-items:center;
+  font-size:12px;font-weight:600;letter-spacing:0.02em;
+  color:var(--text-3);cursor:pointer;border-bottom:2px solid transparent;
+  transition:all 0.2s;white-space:nowrap;
+}
+.nav-tab:hover{color:var(--text-2);}
+.nav-tab.active{color:var(--primary);border-bottom-color:var(--primary);}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.nav-badge{padding:5px 12px;border-radius:6px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;background:var(--primary);color:#fff;}
+.nav-live{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--green);}
+.nav-live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:livepulse 2s infinite;}
+@keyframes livepulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(5,150,105,0.5)}60%{opacity:.8;box-shadow:0 0 0 5px rgba(5,150,105,0)}}
+
+/* ── PAGES ── */
+.page{display:none;padding-top:56px;min-height:100vh;background:var(--bg);}
+.page.active{display:block;}
+
+/* ── SECTION DEFAULTS ── */
+.section{padding:56px 64px;}
+.section-white{background:var(--bg);}
+.section-gray{background:var(--bg-2);}
+.section-dark{background:var(--steel-dark);color:#fff;}
+
+.section-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--primary);margin-bottom:10px;
+}
+.section-eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--primary);}
+.section-head{font-family:var(--font-display);font-size:clamp(32px,4vw,48px);font-weight:800;line-height:1.05;letter-spacing:-0.01em;margin-bottom:10px;color:var(--text-1);}
+.section-head.light{color:#fff;}
+.section-sub{font-size:15px;color:var(--text-2);max-width:720px;line-height:1.75;margin-bottom:44px;font-weight:400;}
+
+/* ── CARDS & SHARED ── */
+.card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);transition:box-shadow 0.2s,transform 0.2s;}
+.card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);}
+.card-dark{background:var(--steel-mid);border-color:rgba(255,255,255,0.08);}
+
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:0.04em;font-family:var(--font-mono);}
+.badge-ok{background:var(--green-dim);color:var(--green);border:1px solid var(--green-border);}
+.badge-warn{background:var(--amber-dim);color:var(--amber);border:1px solid var(--amber-border);}
+.badge-alert{background:var(--red-dim);color:var(--red);border:1px solid rgba(220,38,38,0.2);}
+.badge-blue{background:var(--primary-dim);color:var(--primary);border:1px solid var(--primary-border);}
+.badge-purple{background:var(--purple-dim);color:var(--purple);border:1px solid rgba(124,58,237,0.2);}
+
+.callout{padding:16px 20px;border-radius:var(--radius);border-left:3px solid var(--primary);background:var(--primary-dim);font-size:13px;color:var(--text-2);line-height:1.7;margin-top:16px;}
+.callout strong{color:var(--primary);}
+.callout-amber{border-left-color:var(--amber);background:var(--amber-dim);}
+.callout-amber strong{color:var(--amber);}
+.callout-green{border-left-color:var(--green);background:var(--green-dim);}
+.callout-green strong{color:var(--green);}
+
+.sub-label{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-3);margin-bottom:12px;}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;}
+
+/* ── COVER PAGE ── */
+.cover{min-height:calc(100vh - 56px);position:relative;overflow:hidden;display:flex;flex-direction:column;}
+.cover-hero{
+  flex:1;display:grid;grid-template-columns:1fr 1fr;
+  padding:72px 64px 56px;gap:64px;align-items:center;
+  background:linear-gradient(135deg,#f8fafc 0%,#eff6ff 50%,#f0f9ff 100%);
+  position:relative;
+}
+.cover-hero::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231e40af' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events:none;
+}
+.cover-tag{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;background:var(--primary-dim);border:1px solid var(--primary-border);border-radius:20px;font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--primary);margin-bottom:20px;}
+.cover-tag-dot{width:6px;height:6px;border-radius:50%;background:var(--primary);animation:livepulse 2s infinite;}
+.cover-title{font-family:var(--font-display);font-size:clamp(52px,6vw,80px);font-weight:800;line-height:0.95;letter-spacing:-0.02em;margin-bottom:20px;color:var(--text-1);}
+.cover-title .t-primary{color:var(--primary);}
+.cover-title .t-muted{color:var(--text-3);}
+.cover-desc{font-size:16px;color:var(--text-2);line-height:1.75;max-width:520px;margin-bottom:28px;font-weight:400;}
+.cover-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:36px;}
+.cpill{padding:6px 14px;border-radius:6px;border:1px solid var(--border);font-size:11px;font-weight:600;color:var(--text-2);background:var(--bg);box-shadow:var(--shadow-sm);}
+.cover-cta{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;background:var(--primary);color:#fff;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;border:none;box-shadow:0 4px 16px rgba(30,64,175,0.25);transition:all 0.2s;}
+.cover-cta:hover{background:#1d3fae;transform:translateY(-2px);box-shadow:0 8px 24px rgba(30,64,175,0.3);}
+
+/* Plant diagram */
+.plant-diagram{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow-lg);position:relative;overflow:hidden;}
+.plant-diagram::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--primary),var(--cyan),var(--green));}
+.pd-title{font-family:var(--font-mono);font-size:10px;color:var(--text-3);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;}
+.pd-live{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--green);font-weight:600;}
+.pd-live::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green);animation:livepulse 2s infinite;}
+.pd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+.pd-cell{
+  background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius);
+  aspect-ratio:1;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:3px;cursor:pointer;
+  transition:all 0.2s;padding:6px;
+}
+.pd-cell:hover{box-shadow:var(--shadow-md);}
+.pd-cell.ok{background:#f0fdf4;border-color:var(--green-border);}
+.pd-cell.warn{background:#fffbeb;border-color:var(--amber-border);}
+.pd-cell.alert{background:#fef2f2;border-color:rgba(220,38,38,0.2);}
+.pd-cell-icon{font-size:20px;}
+.pd-cell-name{font-size:9px;color:var(--text-3);font-family:var(--font-mono);font-weight:600;}
+.pd-cell-status{font-size:9px;font-weight:700;font-family:var(--font-mono);}
+.pd-cell.ok .pd-cell-status{color:var(--green);}
+.pd-cell.warn .pd-cell-status{color:var(--amber);}
+.pd-cell.alert .pd-cell-status{color:var(--red);}
+
+.cover-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px;}
+.cs-stat{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:14px;text-align:center;box-shadow:var(--shadow-sm);}
+.cs-num{font-family:var(--font-display);font-size:26px;font-weight:800;color:var(--primary);}
+.cs-lab{font-size:10px;color:var(--text-3);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:0.06em;margin-top:2px;}
+
+/* Ticker */
+.cover-ticker{background:var(--primary);padding:9px 0;overflow:hidden;}
+.ticker-inner{display:flex;gap:52px;animation:ticker 35s linear infinite;white-space:nowrap;width:max-content;}
+.ticker-item{font-family:var(--font-mono);font-size:11px;font-weight:500;color:#fff;display:flex;align-items:center;gap:8px;opacity:0.9;}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ── ARCHITECTURE ── */
+.arch-stack{display:flex;flex-direction:column;gap:2px;}
+.arch-layer{display:grid;grid-template-columns:168px 1fr;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);}
+.arch-label{background:var(--bg-2);padding:20px 16px;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--border);}
+.arch-layer-num{font-family:var(--font-mono);font-size:9px;color:var(--text-3);margin-bottom:4px;letter-spacing:0.08em;font-weight:600;}
+.arch-layer-name{font-family:var(--font-display);font-size:15px;font-weight:700;}
+.arch-layer-icon{font-size:18px;margin-bottom:4px;}
+.arch-blocks{display:flex;gap:6px;padding:14px;background:var(--bg);flex-wrap:wrap;align-items:center;}
+.arch-block{padding:7px 13px;font-size:11px;font-weight:600;border-radius:6px;cursor:pointer;transition:all 0.15s;white-space:nowrap;font-family:var(--font-mono);border:1px solid;}
+.arch-block:hover{transform:translateY(-1px);box-shadow:var(--shadow-sm);}
+
+.al-data .arch-layer-name{color:var(--cyan);}
+.al-data .arch-block{background:var(--cyan-dim);color:var(--cyan);border-color:rgba(8,145,178,0.2);}
+.al-bi .arch-layer-name{color:var(--primary);}
+.al-bi .arch-block{background:var(--primary-dim);color:var(--primary);border-color:var(--primary-border);}
+.al-ds .arch-layer-name{color:var(--purple);}
+.al-ds .arch-block{background:var(--purple-dim);color:var(--purple);border-color:rgba(124,58,237,0.2);}
+.al-ml .arch-layer-name{color:var(--green);}
+.al-ml .arch-block{background:var(--green-dim);color:var(--green);border-color:var(--green-border);}
+.al-ai .arch-layer-name{color:var(--orange);}
+.al-ai .arch-block{background:var(--orange-dim);color:var(--orange);border-color:rgba(234,88,12,0.2);}
+.al-pe .arch-layer-name{color:var(--amber);}
+.al-pe .arch-block{background:var(--amber-dim);color:var(--amber);border-color:var(--amber-border);}
+
+.arch-connector{height:12px;display:flex;align-items:center;justify-content:center;margin:2px 0;}
+.arch-connector-line{width:1px;height:100%;background:linear-gradient(180deg,var(--primary-border),transparent);}
+
+.sources-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px;}
+.source-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;cursor:pointer;transition:all 0.2s;position:relative;overflow:hidden;}
+.source-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;border-radius:0 0 var(--radius-lg) var(--radius-lg);}
+.sc-plc::after{background:var(--cyan);}
+.sc-scada::after{background:var(--primary);}
+.sc-erp::after{background:var(--purple);}
+.sc-iot::after{background:var(--green);}
+.source-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);}
+.sc-icon{font-size:26px;margin-bottom:10px;}
+.sc-name{font-family:var(--font-display);font-size:15px;font-weight:700;margin-bottom:4px;}
+.sc-desc{font-size:11px;color:var(--text-2);line-height:1.6;}
+.sc-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:10px;}
+.sc-tag{font-family:var(--font-mono);font-size:9px;font-weight:600;padding:3px 7px;background:var(--bg-3);color:var(--text-2);border-radius:4px;border:1px solid var(--border);}
+.sc-freq{font-family:var(--font-mono);font-size:10px;color:var(--primary);margin-top:8px;font-weight:600;}
+
+/* ── BI DASHBOARD ── */
+.dashboard-chrome{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lg);}
+.dash-topbar{background:var(--steel-dark);padding:0 20px;height:48px;display:flex;align-items:center;gap:16px;}
+.dtb-logo{font-family:var(--font-display);font-size:16px;font-weight:800;color:#fff;letter-spacing:0.04em;}
+.dtb-logo span{color:var(--primary-light);}
+.dtb-tabs{display:flex;gap:2px;margin-left:12px;}
+.dtb-tab{padding:0 14px;height:48px;display:flex;align-items:center;font-size:11px;font-weight:600;color:rgba(255,255,255,0.5);cursor:pointer;border-bottom:2px solid transparent;transition:all 0.15s;}
+.dtb-tab.active{color:#fff;border-bottom-color:var(--primary-light);}
+.dtb-tab:hover{color:rgba(255,255,255,0.8);}
+.dtb-right{margin-left:auto;display:flex;align-items:center;gap:10px;}
+.dtb-pill{font-size:10px;padding:4px 10px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.7);border-radius:5px;cursor:pointer;font-family:var(--font-mono);}
+.dtb-status{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--green-light);font-weight:600;}
+.dtb-status::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green-light);animation:livepulse 2s infinite;}
+
+.dash-body{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:1px;background:var(--border);}
+.dash-cell{background:var(--bg);padding:18px;}
+
+.kpi-card{display:flex;flex-direction:column;gap:3px;}
+.kpi-label{font-family:var(--font-mono);font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-3);}
+.kpi-val{font-family:var(--font-display);font-size:34px;font-weight:800;line-height:1;margin-top:2px;}
+.kpi-delta{font-size:11px;display:flex;align-items:center;gap:4px;margin-top:3px;font-weight:600;}
+.kpi-up{color:var(--green);}
+.kpi-down{color:var(--red);}
+.kpi-warn{color:var(--amber);}
+.kpi-sparkline{height:30px;margin-top:8px;}
+
+.pline-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;}
+.pline-item{text-align:center;}
+.pline-bar-wrap{height:44px;background:var(--bg-3);border-radius:4px;position:relative;overflow:hidden;margin-bottom:4px;}
+.pline-bar{position:absolute;bottom:0;left:0;right:0;border-radius:4px 4px 0 0;transition:height 0.5s;}
+.pline-bar.ok{background:linear-gradient(180deg,var(--green),rgba(16,185,129,0.4));}
+.pline-bar.warn{background:linear-gradient(180deg,var(--amber-light),rgba(245,158,11,0.4));}
+.pline-bar.alert{background:linear-gradient(180deg,var(--red),rgba(220,38,38,0.4));}
+.pline-name{font-size:9px;color:var(--text-3);font-family:var(--font-mono);font-weight:600;}
+.pline-oee{font-size:10px;font-weight:700;font-family:var(--font-mono);}
+
+.pareto{display:flex;align-items:flex-end;gap:4px;height:80px;margin-top:10px;}
+.pareto-bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;}
+.pb-bar{width:100%;background:var(--primary);border-radius:3px 3px 0 0;transition:height 0.5s;}
+.pb-label{font-size:8px;color:var(--text-3);text-align:center;font-family:var(--font-mono);}
+.pb-val{font-size:9px;font-family:var(--font-mono);color:var(--primary);font-weight:700;}
+
+.mini-table{width:100%;border-collapse:collapse;font-size:11px;}
+.mini-table th{font-family:var(--font-mono);font-size:9px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:0.06em;padding:6px 8px;border-bottom:2px solid var(--border);text-align:left;background:var(--bg-2);}
+.mini-table td{padding:7px 8px;border-bottom:1px solid var(--border);vertical-align:middle;}
+.mini-table tr:hover td{background:var(--bg-2);}
+
+/* ── ML PAGE ── */
+.ml-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.ml-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px;box-shadow:var(--shadow-sm);transition:box-shadow 0.2s;}
+.ml-card:hover{box-shadow:var(--shadow-md);}
+.ml-card-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;}
+.ml-card-title{font-family:var(--font-display);font-size:17px;font-weight:700;margin-top:3px;}
+.ml-status{font-size:9px;font-weight:700;font-family:var(--font-mono);padding:4px 9px;border-radius:5px;text-transform:uppercase;letter-spacing:0.06em;}
+.mcs-live{background:var(--green-dim);color:var(--green);border:1px solid var(--green-border);}
+.mcs-training{background:var(--primary-dim);color:var(--primary);border:1px solid var(--primary-border);}
+.mcs-testing{background:var(--amber-dim);color:var(--amber);border:1px solid var(--amber-border);}
+
+.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0;}
+.metric-box{background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius);padding:10px;text-align:center;}
+.mb-val{font-family:var(--font-display);font-size:20px;font-weight:800;}
+.mb-lab{font-size:9px;color:var(--text-3);font-family:var(--font-mono);text-transform:uppercase;margin-top:2px;font-weight:600;}
+
+.feat-importance{display:flex;flex-direction:column;gap:7px;margin-top:10px;}
+.fi-row{display:flex;align-items:center;gap:10px;}
+.fi-name{font-size:10px;color:var(--text-2);width:130px;flex-shrink:0;font-family:var(--font-mono);font-weight:500;}
+.fi-bar-bg{flex:1;height:6px;background:var(--bg-3);border-radius:3px;overflow:hidden;}
+.fi-bar{height:100%;background:linear-gradient(90deg,var(--primary),var(--cyan));border-radius:3px;transition:width 0.8s;}
+.fi-val{font-size:9px;color:var(--text-3);font-family:var(--font-mono);width:32px;text-align:right;font-weight:600;}
+
+.uc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px;}
+.uc-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;cursor:pointer;transition:all 0.2s;position:relative;overflow:hidden;}
+.uc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--radius-lg) var(--radius-lg) 0 0;}
+.uc-1::before{background:var(--primary);}
+.uc-2::before{background:var(--green);}
+.uc-3::before{background:var(--cyan);}
+.uc-4::before{background:var(--amber);}
+.uc-5::before{background:var(--orange);}
+.uc-6::before{background:var(--purple);}
+.uc-7::before{background:var(--red);}
+.uc-8::before{background:var(--azure);}
+.uc-9::before{background:var(--green);}
+.uc-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);}
+.uc-icon{font-size:24px;margin-bottom:10px;}
+.uc-title{font-family:var(--font-display);font-size:15px;font-weight:700;margin-bottom:5px;}
+.uc-desc{font-size:11px;color:var(--text-2);line-height:1.55;}
+.uc-impact{margin-top:10px;font-family:var(--font-mono);font-size:10px;font-weight:600;}
+.uc-impact.green{color:var(--green);}
+.uc-impact.blue{color:var(--primary);}
+.uc-impact.amber{color:var(--amber);}
+.uc-model{font-size:9px;color:var(--text-3);font-family:var(--font-mono);margin-top:3px;}
+
+/* ── AI PAGE ── */
+.ai-layout{display:grid;grid-template-columns:1fr 340px;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lg);}
+.ai-main{padding:28px;border-right:1px solid var(--border);background:var(--bg);}
+.ai-feed{padding:22px;background:var(--bg-2);}
+
+.nlq-box{background:var(--bg);border:1px solid var(--primary-border);border-radius:var(--radius-lg);padding:18px;margin-bottom:22px;box-shadow:0 0 0 3px var(--primary-dim);}
+.nlq-label{font-family:var(--font-mono);font-size:9px;font-weight:700;color:var(--primary);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px;}
+.nlq-input{width:100%;background:transparent;border:none;font-size:14px;color:var(--text-1);outline:none;font-family:var(--font-body);font-weight:500;}
+.nlq-input::placeholder{color:var(--text-3);}
+.nlq-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+.nlq-chip{font-size:10px;padding:4px 10px;background:var(--bg-3);color:var(--text-2);border:1px solid var(--border);border-radius:5px;cursor:pointer;transition:all 0.15s;font-weight:500;}
+.nlq-chip:hover{background:var(--primary-dim);color:var(--primary);border-color:var(--primary-border);}
+
+.ai-insight-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;margin-bottom:10px;cursor:pointer;transition:all 0.15s;position:relative;}
+.ai-insight-card:hover{border-color:var(--primary-border);box-shadow:var(--shadow-md);}
+.aic-tag{display:inline-block;padding:3px 8px;border-radius:4px;font-family:var(--font-mono);font-size:9px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:7px;}
+.aic-critical{background:var(--red-dim);color:var(--red);}
+.aic-high{background:var(--amber-dim);color:var(--amber);}
+.aic-med{background:var(--primary-dim);color:var(--primary);}
+.aic-info{background:var(--green-dim);color:var(--green);}
+.aic-title{font-size:13px;font-weight:700;margin-bottom:5px;}
+.aic-body{font-size:11px;color:var(--text-2);line-height:1.6;}
+.aic-footer{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:8px;border-top:1px solid var(--border);}
+.aic-model{font-family:var(--font-mono);font-size:9px;color:var(--text-3);font-weight:500;}
+.aic-conf{font-family:var(--font-mono);font-size:10px;font-weight:700;}
+.conf-high{color:var(--green);}
+.conf-med{color:var(--amber);}
+.aic-cta{margin-left:auto;font-size:10px;font-weight:700;color:var(--primary);cursor:pointer;padding:3px 8px;border:1px solid var(--primary-border);border-radius:4px;background:var(--primary-dim);}
+.aic-cta:hover{background:var(--primary);color:#fff;}
+
+.action-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:8px;box-shadow:var(--shadow-sm);}
+.action-card-green{border-left:3px solid var(--green);}
+.action-card-blue{border-left:3px solid var(--primary);}
+.action-card-amber{border-left:3px solid var(--amber);}
+.ac-head{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.ac-icon{font-size:15px;}
+.ac-title{font-size:12px;font-weight:700;flex:1;}
+.ac-savings{font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--green);}
+.ac-desc{font-size:11px;color:var(--text-2);line-height:1.5;}
+.ac-btn{margin-top:8px;font-size:10px;font-weight:700;padding:5px 12px;background:var(--primary);color:#fff;border:none;border-radius:5px;cursor:pointer;font-family:var(--font-mono);transition:background 0.15s;}
+.ac-btn:hover{background:#1d3fae;}
+
+/* ── PROCESS EXCELLENCE ── */
+.pe-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.pe-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow-sm);}
+.pe-card-title{font-family:var(--font-display);font-size:18px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:8px;}
+.pe-card-sub{font-size:11px;color:var(--text-3);margin-bottom:16px;font-family:var(--font-mono);font-weight:500;}
+
+.dmaic{display:flex;gap:4px;}
+.dmaic-phase{flex:1;padding:14px 8px;text-align:center;border-radius:var(--radius);cursor:pointer;transition:transform 0.15s;}
+.dmaic-phase:hover{transform:translateY(-2px);}
+.dmaic-d{background:#eff6ff;border:1px solid #bfdbfe;}
+.dmaic-m{background:#ede9fe;border:1px solid #c4b5fd;}
+.dmaic-a{background:#fffbeb;border:1px solid #fde68a;}
+.dmaic-i{background:#f0fdf4;border:1px solid #a7f3d0;}
+.dmaic-c{background:#fff7ed;border:1px solid #fed7aa;}
+.dmaic-letter{font-family:var(--font-display);font-size:28px;font-weight:900;}
+.dmaic-d .dmaic-letter{color:var(--primary);}
+.dmaic-m .dmaic-letter{color:var(--purple);}
+.dmaic-a .dmaic-letter{color:var(--amber);}
+.dmaic-i .dmaic-letter{color:var(--green);}
+.dmaic-c .dmaic-letter{color:var(--orange);}
+.dmaic-name{font-size:10px;font-weight:700;margin-bottom:3px;}
+.dmaic-desc{font-size:9px;color:var(--text-3);line-height:1.4;}
+
+.oee-display{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px;}
+.oee-comp{background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius);padding:12px;text-align:center;}
+.oee-comp-val{font-family:var(--font-display);font-size:24px;font-weight:800;}
+.oee-comp-lab{font-size:9px;color:var(--text-3);font-family:var(--font-mono);text-transform:uppercase;margin-top:2px;font-weight:600;}
+.oee-total{grid-column:1/-1;background:var(--primary-dim);border-color:var(--primary-border);}
+.oee-total .oee-comp-val{color:var(--primary);font-size:36px;}
+.oee-total .oee-comp-lab{color:var(--primary);font-weight:700;}
+
+.vsm{display:flex;align-items:center;gap:0;overflow-x:auto;padding:8px 0;}
+.vsm-step{min-width:96px;background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius);padding:10px;text-align:center;flex-shrink:0;}
+.vsm-step.bottleneck{border-color:var(--red);background:#fef2f2;}
+.vsm-step-name{font-size:10px;font-weight:700;margin-bottom:4px;}
+.vsm-step-ct{font-family:var(--font-mono);font-size:10px;color:var(--primary);font-weight:600;}
+.vsm-step-util{font-size:9px;color:var(--text-3);font-weight:500;}
+.vsm-arrow{padding:0 6px;color:var(--text-3);font-size:18px;flex-shrink:0;}
+.vsm-wip{font-family:var(--font-mono);font-size:9px;color:var(--red);font-weight:700;padding:2px 5px;background:var(--red-dim);border-radius:3px;align-self:flex-start;margin-top:2px;}
+
+.improvement-table{width:100%;border-collapse:collapse;}
+.improvement-table th{font-family:var(--font-mono);font-size:9px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:0.06em;padding:8px;border-bottom:2px solid var(--border);text-align:left;background:var(--bg-2);}
+.improvement-table td{padding:8px;border-bottom:1px solid var(--border);font-size:11px;}
+.improvement-table tr:last-child td{border-bottom:none;}
+.improvement-table tr:hover td{background:var(--bg-2);}
+.imp-before{color:var(--red);font-family:var(--font-mono);font-weight:600;}
+.imp-after{color:var(--green);font-family:var(--font-mono);font-weight:700;}
+.imp-saving{color:var(--primary);font-family:var(--font-mono);font-weight:700;}
+
+/* Kaizen cards */
+.kaizen-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.kaizen-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:14px;text-align:center;}
+.kaizen-icon{font-size:22px;margin-bottom:8px;}
+.kaizen-name{font-family:var(--font-display);font-size:13px;font-weight:700;margin-bottom:4px;}
+.kaizen-desc{font-size:10px;color:var(--text-2);line-height:1.5;}
+
+/* ── TECH STACK ── */
+.tech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.tech-category{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;box-shadow:var(--shadow-sm);}
+.tc-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border);}
+.tc-icon{font-size:18px;}
+.tc-title{font-family:var(--font-display);font-size:15px;font-weight:700;}
+.tc-badge{margin-left:auto;font-size:9px;font-weight:700;padding:3px 7px;border-radius:4px;font-family:var(--font-mono);}
+.tc-item{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--bg-3);}
+.tc-item:last-child{border-bottom:none;}
+.tc-item-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.tc-item-name{font-size:12px;font-weight:600;flex:1;}
+.tc-item-use{font-size:10px;color:var(--text-3);font-family:var(--font-mono);}
+.azure-highlight{background:var(--azure-dim);border-color:rgba(0,120,212,0.2);}
+.azure-highlight .tc-title{color:var(--azure);}
+
+/* ── ROI PAGE ── */
+.roi-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:28px;}
+.roi-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;text-align:center;position:relative;overflow:hidden;box-shadow:var(--shadow-sm);}
+.roi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;}
+.roi-card:nth-child(1)::before{background:linear-gradient(90deg,var(--primary),var(--cyan));}
+.roi-card:nth-child(2)::before{background:linear-gradient(90deg,var(--green),var(--cyan));}
+.roi-card:nth-child(3)::before{background:linear-gradient(90deg,var(--amber),var(--orange));}
+.roi-num{font-family:var(--font-display);font-size:52px;font-weight:900;color:var(--primary);line-height:1;}
+.roi-unit{font-family:var(--font-display);font-size:24px;color:var(--primary);}
+.roi-label{font-size:13px;color:var(--text-2);margin-top:6px;font-weight:500;}
+.roi-source{font-family:var(--font-mono);font-size:9px;color:var(--text-3);margin-top:4px;}
+
+.revenue-model{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px;}
+.rm-tier{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px;position:relative;overflow:hidden;box-shadow:var(--shadow-sm);}
+.rm-tier.featured{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-dim),var(--shadow-md);}
+.rm-tier.featured::before{content:'RECOMMENDED';position:absolute;top:0;right:0;background:var(--primary);color:#fff;font-size:8px;font-weight:800;font-family:var(--font-mono);padding:4px 10px;letter-spacing:0.06em;border-radius:0 var(--radius-lg) 0 var(--radius);}
+.rm-name{font-family:var(--font-display);font-size:20px;font-weight:800;margin-bottom:4px;}
+.rm-price{font-family:var(--font-display);font-size:32px;font-weight:900;color:var(--primary);}
+.rm-period{font-size:11px;color:var(--text-3);}
+.rm-divider{height:1px;background:var(--border);margin:14px 0;}
+.rm-feature{font-size:11px;color:var(--text-2);padding:5px 0;padding-left:16px;position:relative;line-height:1.4;}
+.rm-feature::before{content:'✓';position:absolute;left:0;font-size:10px;color:var(--green);font-weight:700;}
+.rm-feature.locked{color:var(--text-3);}
+.rm-feature.locked::before{content:'—';color:var(--text-3);}
+
+.market-bar{margin-bottom:12px;}
+.mb-label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;font-weight:500;}
+.mb-label-name{color:var(--text-2);}
+.mb-label-val{color:var(--primary);font-family:var(--font-mono);font-weight:700;}
+.mb-track{height:8px;background:var(--bg-3);border-radius:4px;overflow:hidden;}
+.mb-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--cyan));border-radius:4px;transition:width 1s;}
+
+/* ── CASE STUDY CARDS ── */
+.cs-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow-sm);}
+.cs-card-header{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px;}
+.cs-card-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.cs-card-title{font-family:var(--font-display);font-size:17px;font-weight:700;margin-bottom:4px;}
+.cs-card-sub{font-size:11px;color:var(--text-3);font-family:var(--font-mono);font-weight:500;}
+.cs-section{margin-bottom:14px;}
+.cs-section-label{font-family:var(--font-mono);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-3);margin-bottom:6px;}
+.cs-section-content{font-size:12px;color:var(--text-2);line-height:1.6;}
+.cs-benefits{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+.cs-benefit{background:var(--green-dim);border:1px solid var(--green-border);border-radius:var(--radius);padding:10px;text-align:center;}
+.cs-benefit-val{font-family:var(--font-display);font-size:20px;font-weight:800;color:var(--green);}
+.cs-benefit-lab{font-size:9px;color:var(--text-2);font-family:var(--font-mono);text-transform:uppercase;font-weight:600;margin-top:2px;}
+
+/* ── TIMELINE ── */
+.timeline-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px;}
+.tl-phase{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px;position:relative;overflow:hidden;}
+.tl-phase::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;}
+.tl-phase-1::before{background:var(--primary);}
+.tl-phase-2::before{background:var(--green);}
+.tl-phase-3::before{background:var(--orange);}
+.tl-month{font-family:var(--font-display);font-size:12px;font-weight:800;margin-bottom:4px;}
+.tl-phase-1 .tl-month{color:var(--primary);}
+.tl-phase-2 .tl-month{color:var(--green);}
+.tl-phase-3 .tl-month{color:var(--orange);}
+.tl-title{font-family:var(--font-display);font-size:18px;font-weight:700;margin-bottom:12px;}
+.tl-item{font-size:11px;color:var(--text-2);padding:4px 0 4px 16px;position:relative;line-height:1.5;}
+.tl-item::before{content:'◆';position:absolute;left:0;font-size:7px;top:6px;}
+.tl-phase-1 .tl-item::before{color:var(--primary);}
+.tl-phase-2 .tl-item::before{color:var(--green);}
+.tl-phase-3 .tl-item::before{color:var(--orange);}
+.tl-deliverable{margin-top:12px;padding:8px 12px;border-radius:6px;font-size:11px;font-weight:700;font-family:var(--font-mono);}
+.tl-phase-1 .tl-deliverable{background:var(--primary-dim);color:var(--primary);}
+.tl-phase-2 .tl-deliverable{background:var(--green-dim);color:var(--green);}
+.tl-phase-3 .tl-deliverable{background:var(--orange-dim);color:var(--orange);}
+
+/* Dashboard chart */
+.bi-summary-strip{background:var(--bg-2);border-top:1px solid var(--border);padding:16px 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+.bis-item{display:flex;align-items:center;gap:8px;}
+.bis-label{font-family:var(--font-mono);font-size:10px;color:var(--text-3);font-weight:600;}
+.bis-val{font-family:var(--font-display);font-size:16px;font-weight:800;}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--steel-dark);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius-lg);padding:12px 18px;z-index:1000;font-size:12px;color:#fff;display:flex;align-items:center;gap:8px;transform:translateY(80px);opacity:0;transition:all 0.3s;max-width:380px;box-shadow:var(--shadow-lg);}
+.toast.show{transform:translateY(0);opacity:1;}
+.toast-icon{font-size:16px;}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp 0.5s ease forwards;}
+.fade-up-1{animation-delay:0.1s;opacity:0;}
+.fade-up-2{animation-delay:0.2s;opacity:0;}
+.fade-up-3{animation-delay:0.3s;opacity:0;}
+
+/* scrollbar */
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-track{background:var(--bg-3);}
+::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:2px;}
+
+/* responsive */
+@media(max-width:900px){
+  .cover-hero{grid-template-columns:1fr;}
+  .section{padding:40px 24px;}
+  .two-col,.three-col,.ml-grid,.pe-grid,.roi-grid,.tech-grid,.sources-grid{grid-template-columns:1fr;}
+}
+
+/* Divider tag */
+.section-divider{display:flex;align-items:center;gap:16px;margin:32px 0;}
+.sd-line{flex:1;height:1px;background:var(--border);}
+.sd-text{font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-3);padding:4px 12px;border:1px solid var(--border);border-radius:20px;}
+
+/* Chart bars */
+.mini-bar-chart{display:flex;align-items:flex-end;gap:3px;height:64px;}
+.mbc-bar{flex:1;border-radius:3px 3px 0 0;transition:height 0.5s;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">
+    <div class="nav-logo-icon">A</div>
+    <div class="nav-logo-name">ARTIFICX<span>.</span></div>
+  </div>
+  <div class="nav-tabs">
+    <div class="nav-tab active" onclick="showPage('cover',this)">Overview</div>
+    <div class="nav-tab" onclick="showPage('architecture',this)">Architecture</div>
+    <div class="nav-tab" onclick="showPage('bi',this)">BI Dashboard</div>
+    <div class="nav-tab" onclick="showPage('ml',this)">ML &amp; Data Science</div>
+    <div class="nav-tab" onclick="showPage('ai',this)">AI Intelligence</div>
+    <div class="nav-tab" onclick="showPage('pe',this)">Process Excellence</div>
+    <div class="nav-tab" onclick="showPage('tech',this)">Tech Stack</div>
+    <div class="nav-tab" onclick="showPage('investor',this)">Investor ROI</div>
+  </div>
+  <div class="nav-right">
+    <div class="nav-live"><span class="nav-live-dot"></span>LIVE DATA</div>
+    <div class="nav-badge">MVP v2.0</div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════ COVER ═══════════════════════════════════ -->
+<div class="page active" id="page-cover">
+  <div class="cover">
+    <div class="cover-hero">
+      <div class="fade-up">
+        <div class="cover-tag"><span class="cover-tag-dot"></span>Manufacturing Intelligence Platform</div>
+        <div class="cover-title">
+          SMART<br>
+          <span class="t-primary">FACTORY</span><br>
+          <span class="t-muted">INTELLIGENCE</span>
+        </div>
+        <div class="cover-desc">
+          An integrated BI + Data Science + Machine Learning + AI platform built for manufacturing and enterprise — transforming shop-floor and sales data into operational intelligence, revenue growth, and sustainable competitive advantage.
+        </div>
+        <div class="cover-pills">
+          <span class="cpill">Business Intelligence</span>
+          <span class="cpill">Predictive Analytics</span>
+          <span class="cpill">ML / AI</span>
+          <span class="cpill">Process Excellence</span>
+          <span class="cpill">IoT Integration</span>
+          <span class="cpill">Industry 4.0 / MES</span>
+          <span class="cpill">Sales Analytics</span>
+        </div>
+        <button class="cover-cta" onclick="showPage('architecture',document.querySelectorAll('.nav-tab')[1])">
+          Explore Platform →
+        </button>
+      </div>
+
+      <div class="fade-up-2">
+        <div class="plant-diagram">
+          <div class="pd-title">
+            <span>// LIVE PLANT MONITOR — PLANT 01 · PUNE</span>
+            <span class="pd-live">LIVE</span>
+          </div>
+          <div class="pd-grid">
+            <div class="pd-cell ok" onclick="toast('Line A: OEE 91.2% · Running normally · MES Sync: Active')">
+              <div class="pd-cell-icon">⚙️</div>
+              <div class="pd-cell-name">LINE A</div>
+              <div class="pd-cell-status">OEE 91%</div>
+            </div>
+            <div class="pd-cell warn" onclick="toast('Line B: Vibration anomaly on Motor-3. ML predicts failure in 18hrs. IoT sensor alert.')">
+              <div class="pd-cell-icon">⚠️</div>
+              <div class="pd-cell-name">LINE B</div>
+              <div class="pd-cell-status">WARN</div>
+            </div>
+            <div class="pd-cell ok" onclick="toast('Line C: Running at 96% capacity · Industry 4.0 MES tracking active')">
+              <div class="pd-cell-icon">⚙️</div>
+              <div class="pd-cell-name">LINE C</div>
+              <div class="pd-cell-status">OEE 88%</div>
+            </div>
+            <div class="pd-cell alert" onclick="toast('ALERT: Machine M-07 downtime. Est. loss: ₹48,000/hr. Maintenance dispatched.')">
+              <div class="pd-cell-icon">🔴</div>
+              <div class="pd-cell-name">M-07</div>
+              <div class="pd-cell-status">DOWN</div>
+            </div>
+            <div class="pd-cell ok" onclick="toast('Quality Station: Defect rate 0.8% — within SLA. Vision AI active.')">
+              <div class="pd-cell-icon">🔬</div>
+              <div class="pd-cell-name">QC STN</div>
+              <div class="pd-cell-status">PASS 99%</div>
+            </div>
+            <div class="pd-cell ok" onclick="toast('Energy: 847 kWh/hr — 4% below baseline. IoT energy meters synced.')">
+              <div class="pd-cell-icon">⚡</div>
+              <div class="pd-cell-name">ENERGY</div>
+              <div class="pd-cell-status">-4% ↓</div>
+            </div>
+            <div class="pd-cell warn" onclick="toast('Inventory: Raw material for SKU-A at 18% — auto reorder triggered via ERP')">
+              <div class="pd-cell-icon">📦</div>
+              <div class="pd-cell-name">INVTRY</div>
+              <div class="pd-cell-status">LOW 18%</div>
+            </div>
+            <div class="pd-cell ok" onclick="toast('Dispatch: 142 units shipped today — on schedule. Sales analytics synced.')">
+              <div class="pd-cell-icon">🚛</div>
+              <div class="pd-cell-name">DISPATCH</div>
+              <div class="pd-cell-status">ON TIME</div>
+            </div>
+          </div>
+        </div>
+        <div class="cover-stats">
+          <div class="cs-stat"><div class="cs-num">₹2.4Cr</div><div class="cs-lab">Daily Output</div></div>
+          <div class="cs-stat"><div class="cs-num">87.4%</div><div class="cs-lab">Plant OEE</div></div>
+          <div class="cs-stat"><div class="cs-num">0.8%</div><div class="cs-lab">Defect Rate</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-ticker">
+      <div class="ticker-inner">
+        <span class="ticker-item">⚙️ LINE-A OEE: 91.2% ↑</span>
+        <span class="ticker-item">🔴 ALERT: M-07 DOWNTIME — MAINTENANCE DISPATCHED</span>
+        <span class="ticker-item">🤖 ML MODEL: Bearing failure predicted 18hrs — LINE B (IoT Sensor)</span>
+        <span class="ticker-item">📊 DEFECT RATE: 0.8% — WITHIN SLA</span>
+        <span class="ticker-item">⚡ ENERGY: 847 kWh — 4% BELOW BASELINE</span>
+        <span class="ticker-item">📦 INVENTORY ALERT: SKU-A — AUTO REORDER TRIGGERED</span>
+        <span class="ticker-item">💰 SALES FORECAST: SKU-A DEMAND +23% NEXT 30 DAYS</span>
+        <span class="ticker-item">🏭 MES SYNC: INDUSTRY 4.0 — ALL LINES CONNECTED</span>
+        <span class="ticker-item">✅ QUALITY PASS RATE: 99.2%</span>
+        <span class="ticker-item">💡 PREDICTED SAVINGS THIS MONTH: ₹18.4L</span>
+        <span class="ticker-item">⚙️ LINE-A OEE: 91.2% ↑</span>
+        <span class="ticker-item">🔴 ALERT: M-07 DOWNTIME — MAINTENANCE DISPATCHED</span>
+        <span class="ticker-item">🤖 ML MODEL: Bearing failure predicted 18hrs — LINE B (IoT Sensor)</span>
+        <span class="ticker-item">📊 DEFECT RATE: 0.8% — WITHIN SLA</span>
+        <span class="ticker-item">⚡ ENERGY: 847 kWh — 4% BELOW BASELINE</span>
+        <span class="ticker-item">📦 INVENTORY ALERT: SKU-A — AUTO REORDER TRIGGERED</span>
+        <span class="ticker-item">💰 SALES FORECAST: SKU-A DEMAND +23% NEXT 30 DAYS</span>
+        <span class="ticker-item">🏭 MES SYNC: INDUSTRY 4.0 — ALL LINES CONNECTED</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ ARCHITECTURE ═══════════════════════════════════ -->
+<div class="page" id="page-architecture">
+  <div class="section section-white">
+    <div class="section-eyebrow"><span class="dot"></span>01 — Platform Architecture</div>
+    <div class="section-head">MVP SYSTEM ARCHITECTURE</div>
+    <div class="section-sub">Six integrated layers from raw shop-floor and sales data to AI-driven decisions — Industry 4.0 / MES enabled, IoT connected, Azure-backed cloud architecture.</div>
+
+    <div class="arch-stack">
+      <!-- Layer 1: Data Collection -->
+      <div class="arch-layer al-data">
+        <div class="arch-label">
+          <div class="arch-layer-icon">📡</div>
+          <div class="arch-layer-num">LAYER 01</div>
+          <div class="arch-layer-name">DATA COLLECTION</div>
+        </div>
+        <div class="arch-blocks">
+          <div class="arch-block" onclick="toast('PLC/SCADA: Real-time machine signals at 100ms intervals via OPC-UA protocol')">PLC / SCADA</div>
+          <div class="arch-block" onclick="toast('IoT Sensors: Temperature, vibration, pressure, speed — Azure IoT Hub connected')">IoT Sensors</div>
+          <div class="arch-block" onclick="toast('MES: Manufacturing Execution System — Industry 4.0 WIP tracking, yield, cycle times, scheduling')">MES / Industry 4.0</div>
+          <div class="arch-block" onclick="toast('ERP Integration: SAP/Oracle — production orders, BOM, costing, sales orders')">ERP / SAP</div>
+          <div class="arch-block" onclick="toast('CRM Integration: Salesforce/Dynamics — customer data, orders, pipeline, forecasts')">CRM / Sales Data</div>
+          <div class="arch-block" onclick="toast('QMS: Quality management — inspection records, defect logs, SPC data')">QMS / SPC</div>
+          <div class="arch-block" onclick="toast('Energy meters integrated via Modbus — per-machine consumption via IoT gateway')">IoT Energy Meters</div>
+          <div class="arch-block" onclick="toast('Vision cameras with edge AI — real-time defect detection on assembly lines')">Vision Cameras</div>
+          <div class="arch-block" onclick="toast('WMS: Warehouse management — inventory levels, replenishment signals')">WMS / Inventory</div>
+        </div>
+      </div>
+      <div class="arch-connector"><div class="arch-connector-line"></div></div>
+
+      <!-- Layer 2: BI -->
+      <div class="arch-layer al-bi">
+        <div class="arch-label">
+          <div class="arch-layer-icon">📊</div>
+          <div class="arch-layer-num">LAYER 02</div>
+          <div class="arch-layer-name">BUSINESS INTELLIGENCE</div>
+        </div>
+        <div class="arch-blocks">
+          <div class="arch-block" onclick="toast('OEE Dashboard: Availability × Performance × Quality — real-time per line')">OEE Dashboards</div>
+          <div class="arch-block" onclick="toast('Production tracking: Units planned vs actual, shift-wise, line-wise, SKU-wise')">Production Tracking</div>
+          <div class="arch-block" onclick="toast('Sales Analytics: Revenue trends, pipeline, win/loss, regional performance')">Sales Analytics</div>
+          <div class="arch-block" onclick="toast('Cost intelligence: Per-unit cost, variance analysis, material vs standard')">Cost Intelligence</div>
+          <div class="arch-block" onclick="toast('Quality analytics: Defect Pareto, First Pass Yield, Cost of Poor Quality')">Quality Analytics</div>
+          <div class="arch-block" onclick="toast('Energy BI: kWh per unit, energy cost allocation, carbon tracking')">Energy Analytics</div>
+          <div class="arch-block" onclick="toast('Downtime Analytics: Root cause breakdown, MTBF, MTTR trends')">Downtime Analytics</div>
+          <div class="arch-block" onclick="toast('Supply chain BI: Inventory turns, supplier performance, lead time')">Supply Chain BI</div>
+        </div>
+      </div>
+      <div class="arch-connector"><div class="arch-connector-line"></div></div>
+
+      <!-- Layer 3: DS -->
+      <div class="arch-layer al-ds">
+        <div class="arch-label">
+          <div class="arch-layer-icon">🔬</div>
+          <div class="arch-layer-num">LAYER 03</div>
+          <div class="arch-layer-name">DATA SCIENCE</div>
+        </div>
+        <div class="arch-blocks">
+          <div class="arch-block" onclick="toast('SPC/Process Capability: Shewhart charts, Cpk analysis, process capability studies')">SPC / Process Capability</div>
+          <div class="arch-block" onclick="toast('Root Cause Analysis: Automated Ishikawa with correlation mining')">Root Cause Analysis</div>
+          <div class="arch-block" onclick="toast('Sales Forecasting: Time-series demand forecast with seasonality and market signals')">Sales Forecasting</div>
+          <div class="arch-block" onclick="toast('Market Basket Analysis: Product affinity, cross-sell/upsell opportunities from order data')">Market Basket Analysis</div>
+          <div class="arch-block" onclick="toast('CLV: Customer Lifetime Value modelling for strategic account prioritisation')">Customer LTV (CLV)</div>
+          <div class="arch-block" onclick="toast('Product Recommendation: ML engine for recommending products to customers')">Product Recommendation</div>
+          <div class="arch-block" onclick="toast('Yield optimization: Multi-variable regression to identify optimal process parameters')">Yield Optimization</div>
+          <div class="arch-block" onclick="toast('Waste analysis: Scrap, rework, downtime pattern analysis across shifts')">Waste Analysis</div>
+        </div>
+      </div>
+      <div class="arch-connector"><div class="arch-connector-line"></div></div>
+
+      <!-- Layer 4: ML -->
+      <div class="arch-layer al-ml">
+        <div class="arch-label">
+          <div class="arch-layer-icon">🤖</div>
+          <div class="arch-layer-num">LAYER 04</div>
+          <div class="arch-layer-name">ML / PREDICTIVE</div>
+        </div>
+        <div class="arch-blocks">
+          <div class="arch-block" onclick="toast('Predictive Maintenance: IoT vibration + temperature → bearing failure prediction (RF + LSTM)')">Predictive Maintenance</div>
+          <div class="arch-block" onclick="toast('Defect Prediction: Process parameters → quality outcome before QC station')">Defect Prediction</div>
+          <div class="arch-block" onclick="toast('Demand Forecasting: Prophet + ARIMA 30/60/90-day production and sales forecast')">Demand Forecasting</div>
+          <div class="arch-block" onclick="toast('Anomaly Detection: Isolation Forest + Autoencoder on IoT sensor streams')">Anomaly Detection</div>
+          <div class="arch-block" onclick="toast('Smart Scheduling: RL optimizer for job sequencing and changeover minimization — MES integrated')">Smart Scheduling (MES)</div>
+          <div class="arch-block" onclick="toast('Energy ML: Predict energy surge and recommend IoT load balancing across lines')">Energy Optimization ML</div>
+          <div class="arch-block" onclick="toast('CLV Model: Predict customer lifetime value and churn probability')">CLV / Churn Prediction</div>
+          <div class="arch-block" onclick="toast('Inventory ML: Demand-driven replenishment with safety stock optimization')">Inventory Optimization</div>
+        </div>
+      </div>
+      <div class="arch-connector"><div class="arch-connector-line"></div></div>
+
+      <!-- Layer 5: AI -->
+      <div class="arch-layer al-ai">
+        <div class="arch-label">
+          <div class="arch-layer-icon">✨</div>
+          <div class="arch-layer-num">LAYER 05</div>
+          <div class="arch-layer-name">AI / GENAI LAYER</div>
+        </div>
+        <div class="arch-blocks">
+          <div class="arch-block" onclick="toast('GenAI Plant Copilot: Natural language query — ask the plant in plain English')">GenAI Plant Copilot</div>
+          <div class="arch-block" onclick="toast('SOP Bot: AI-powered standard operating procedure assistant for operators')">SOP Bot</div>
+          <div class="arch-block" onclick="toast('Document Validation: AI validates quality documents, certificates, and compliance records')">Document Validation AI</div>
+          <div class="arch-block" onclick="toast('Chatbot: Multi-department AI chatbot for HR, operations, quality, and sales queries')">Enterprise Chatbot</div>
+          <div class="arch-block" onclick="toast('Automated RCA: AI-generated root cause reports from sensor + maintenance + process data')">Automated RCA Reports</div>
+          <div class="arch-block" onclick="toast('Prescriptive Actions: AI recommends parameter adjustments to optimize yield')">Prescriptive Actions</div>
+          <div class="arch-block" onclick="toast('DMAIC Automation: Six Sigma projects automated — measure phase in hours, not weeks')">DMAIC Automation</div>
+          <div class="arch-block" onclick="toast('HR AI: JD creation, resume screening, onboarding automation')">HR AI (JD Creation)</div>
+        </div>
+      </div>
+      <div class="arch-connector"><div class="arch-connector-line"></div></div>
+
+      <!-- Layer 6: Process Excellence -->
+      <div class="arch-layer al-pe">
+        <div class="arch-label">
+          <div class="arch-layer-icon">🏆</div>
+          <div class="arch-layer-num">LAYER 06</div>
+          <div class="arch-layer-name">PROCESS EXCELLENCE</div>
+        </div>
+        <div class="arch-blocks">
+          <div class="arch-block" onclick="toast('Digital Twin: Real-time virtual replica of production line for what-if simulation — MES integrated')">Digital Twin (MES)</div>
+          <div class="arch-block" onclick="toast('CI Engine: AI surfaces improvement opportunities ranked by ROI impact')">CI Engine</div>
+          <div class="arch-block" onclick="toast('Kaizen Tracker: Digital Kaizen board with event logging, impact measurement, and closure')">Kaizen Tracker</div>
+          <div class="arch-block" onclick="toast('VSM: AI-generated Value Stream Maps with bottleneck and waste identification')">VSM (AI-Generated)</div>
+          <div class="arch-block" onclick="toast('Six Sigma Projects: DMAIC project tracking with statistical analysis integration')">Six Sigma Projects</div>
+          <div class="arch-block" onclick="toast('Lean Metrics: Takt time, WIP, cycle time, changeover tracking across all lines')">Lean Metrics</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Sources -->
+    <div style="margin-top:44px;">
+      <div class="sub-label">Key Integration Points & Data Sources</div>
+      <div class="sources-grid">
+        <div class="source-card sc-plc">
+          <div class="sc-icon">🏭</div>
+          <div class="sc-name">PLC / SCADA</div>
+          <div class="sc-desc">Real-time machine signals — speed, temperature, pressure, cycle counts, alarms</div>
+          <div class="sc-tags"><span class="sc-tag">OPC-UA</span><span class="sc-tag">Modbus</span><span class="sc-tag">MQTT</span></div>
+          <div class="sc-freq">// 100ms intervals</div>
+        </div>
+        <div class="source-card sc-scada">
+          <div class="sc-icon">📡</div>
+          <div class="sc-name">IoT Sensors</div>
+          <div class="sc-desc">Vibration (FFT), thermal imaging, acoustic emission, flow, pressure — Azure IoT Hub</div>
+          <div class="sc-tags"><span class="sc-tag">Azure IoT Hub</span><span class="sc-tag">MQTT</span><span class="sc-tag">Kafka</span></div>
+          <div class="sc-freq">// 1s intervals</div>
+        </div>
+        <div class="source-card sc-erp">
+          <div class="sc-icon">🏗️</div>
+          <div class="sc-name">MES / Industry 4.0</div>
+          <div class="sc-desc">WIP tracking, yield, cycle times, scheduling, MES-BI integration, digital work orders</div>
+          <div class="sc-tags"><span class="sc-tag">MES API</span><span class="sc-tag">Industry 4.0</span><span class="sc-tag">REST</span></div>
+          <div class="sc-freq">// Real-time</div>
+        </div>
+        <div class="source-card sc-iot">
+          <div class="sc-icon">💼</div>
+          <div class="sc-name">ERP / CRM / Sales</div>
+          <div class="sc-desc">SAP/Oracle production data + Salesforce CRM — orders, revenue, pipeline, customer data</div>
+          <div class="sc-tags"><span class="sc-tag">SAP</span><span class="sc-tag">Salesforce</span><span class="sc-tag">REST API</span></div>
+          <div class="sc-freq">// 15min sync</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ BI DASHBOARD ═══════════════════════════════════ -->
+<div class="page" id="page-bi">
+  <div class="section section-white" style="padding-bottom:20px;">
+    <div class="section-eyebrow"><span class="dot"></span>02 — Business Intelligence Layer</div>
+    <div class="section-head">MANUFACTURING BI DASHBOARD</div>
+    <div class="section-sub">Real-time operational + sales intelligence across OEE, quality, cost, energy, and revenue — all from one unified command center. Includes two real-world case studies.</div>
+  </div>
+
+  <div style="margin:0 64px 48px;">
+    <div class="dashboard-chrome">
+      <div class="dash-topbar">
+        <div class="dtb-logo">ARTIFICX<span>.BI</span></div>
+        <div class="dtb-tabs">
+          <div class="dtb-tab active" onclick="toast('OEE Overview loaded')">OEE Overview</div>
+          <div class="dtb-tab" onclick="toast('Sales Analytics loaded')">Sales Analytics</div>
+          <div class="dtb-tab" onclick="toast('Quality Analytics loaded')">Quality</div>
+          <div class="dtb-tab" onclick="toast('Downtime Analytics loaded')">Downtime</div>
+          <div class="dtb-tab" onclick="toast('Energy Dashboard loaded')">Energy</div>
+        </div>
+        <div class="dtb-right">
+          <div class="dtb-pill">📍 Plant 01 — Pune</div>
+          <div class="dtb-status">LIVE</div>
+          <div class="dtb-pill">📅 Today ▾</div>
+          <div class="dtb-pill">⬇ Export</div>
+        </div>
+      </div>
+
+      <div class="dash-body">
+        <!-- KPI 1 -->
+        <div class="dash-cell">
+          <div class="kpi-label">Overall OEE</div>
+          <div class="kpi-val" style="color:var(--primary)">87.4%</div>
+          <div class="kpi-delta kpi-up">↑ 2.1% vs yesterday</div>
+          <div class="kpi-sparkline">
+            <svg viewBox="0 0 120 28" preserveAspectRatio="none" style="width:100%;height:100%">
+              <polyline points="0,20 20,18 40,22 60,14 80,16 100,10 120,8" fill="none" stroke="var(--primary)" stroke-width="1.5" opacity="0.8"/>
+              <polyline points="0,20 20,18 40,22 60,14 80,16 100,10 120,8 120,28 0,28" fill="var(--primary-dim)"/>
+            </svg>
+          </div>
+        </div>
+        <!-- KPI 2 -->
+        <div class="dash-cell">
+          <div class="kpi-label">Units Produced Today</div>
+          <div class="kpi-val" style="color:var(--green)">4,821</div>
+          <div class="kpi-delta kpi-up">↑ 94.5% of plan (5,100)</div>
+          <div class="kpi-sparkline">
+            <svg viewBox="0 0 120 28" preserveAspectRatio="none" style="width:100%;height:100%">
+              <polyline points="0,22 20,20 40,18 60,15 80,14 100,12 120,10" fill="none" stroke="var(--green)" stroke-width="1.5" opacity="0.8"/>
+              <polyline points="0,22 20,20 40,18 60,15 80,14 100,12 120,10 120,28 0,28" fill="var(--green-dim)"/>
+            </svg>
+          </div>
+        </div>
+        <!-- KPI 3: Sales Revenue -->
+        <div class="dash-cell">
+          <div class="kpi-label">Sales Revenue (MTD)</div>
+          <div class="kpi-val" style="color:var(--amber)">₹4.2Cr</div>
+          <div class="kpi-delta kpi-up">↑ 11% vs last month</div>
+          <div class="kpi-sparkline">
+            <svg viewBox="0 0 120 28" preserveAspectRatio="none" style="width:100%;height:100%">
+              <polyline points="0,22 20,19 40,16 60,18 80,12 100,10 120,7" fill="none" stroke="var(--amber-light)" stroke-width="1.5" opacity="0.8"/>
+              <polyline points="0,22 20,19 40,16 60,18 80,12 100,10 120,7 120,28 0,28" fill="var(--amber-dim)"/>
+            </svg>
+          </div>
+        </div>
+        <!-- KPI 4: Downtime -->
+        <div class="dash-cell">
+          <div class="kpi-label">Unplanned Downtime</div>
+          <div class="kpi-val" style="color:var(--red)">2.4 hrs</div>
+          <div class="kpi-delta kpi-down">↑ M-07 failure (1.8h)</div>
+          <div class="kpi-sparkline">
+            <svg viewBox="0 0 120 28" preserveAspectRatio="none" style="width:100%;height:100%">
+              <polyline points="0,20 20,18 40,15 60,12 80,14 100,8 120,22" fill="none" stroke="var(--red)" stroke-width="1.5" opacity="0.7"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Production Line Status -->
+        <div class="dash-cell" style="grid-column:span 2;">
+          <div class="sub-label">Production Line OEE</div>
+          <div class="pline-grid">
+            <div class="pline-item">
+              <div class="pline-bar-wrap"><div class="pline-bar ok" style="height:91%"></div></div>
+              <div class="pline-name">LINE A</div>
+              <div class="pline-oee" style="color:var(--green)">91%</div>
+            </div>
+            <div class="pline-item">
+              <div class="pline-bar-wrap"><div class="pline-bar warn" style="height:74%"></div></div>
+              <div class="pline-name">LINE B</div>
+              <div class="pline-oee" style="color:var(--amber)">74%</div>
+            </div>
+            <div class="pline-item">
+              <div class="pline-bar-wrap"><div class="pline-bar ok" style="height:88%"></div></div>
+              <div class="pline-name">LINE C</div>
+              <div class="pline-oee" style="color:var(--green)">88%</div>
+            </div>
+            <div class="pline-item">
+              <div class="pline-bar-wrap"><div class="pline-bar ok" style="height:85%"></div></div>
+              <div class="pline-name">LINE D</div>
+              <div class="pline-oee" style="color:var(--green)">85%</div>
+            </div>
+            <div class="pline-item">
+              <div class="pline-bar-wrap"><div class="pline-bar alert" style="height:42%"></div></div>
+              <div class="pline-name">LINE E</div>
+              <div class="pline-oee" style="color:var(--red)">42%</div>
+            </div>
+            <div class="pline-item">
+              <div class="pline-bar-wrap"><div class="pline-bar ok" style="height:93%"></div></div>
+              <div class="pline-name">LINE F</div>
+              <div class="pline-oee" style="color:var(--green)">93%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- NEW VISUAL 1: Sales by Region -->
+        <div class="dash-cell" style="grid-column:span 2;">
+          <div class="sub-label">Sales by Region — ₹ Lakhs (MTD)</div>
+          <div style="display:flex;gap:8px;height:70px;align-items:flex-end;margin-bottom:8px;">
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;">
+              <div style="font-family:var(--font-mono);font-size:9px;color:var(--primary);font-weight:700;">₹94L</div>
+              <div style="flex:1;width:100%;background:var(--primary);border-radius:3px 3px 0 0;height:94%;min-height:8px;"></div>
+              <div style="font-size:8px;color:var(--text-3);font-family:var(--font-mono);">West</div>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;">
+              <div style="font-family:var(--font-mono);font-size:9px;color:var(--primary);font-weight:700;">₹78L</div>
+              <div style="flex:1;width:100%;background:var(--cyan);border-radius:3px 3px 0 0;height:78%;min-height:8px;"></div>
+              <div style="font-size:8px;color:var(--text-3);font-family:var(--font-mono);">North</div>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;">
+              <div style="font-family:var(--font-mono);font-size:9px;color:var(--primary);font-weight:700;">₹62L</div>
+              <div style="flex:1;width:100%;background:var(--green);border-radius:3px 3px 0 0;height:62%;min-height:8px;"></div>
+              <div style="font-size:8px;color:var(--text-3);font-family:var(--font-mono);">South</div>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;">
+              <div style="font-family:var(--font-mono);font-size:9px;color:var(--primary);font-weight:700;">₹48L</div>
+              <div style="flex:1;width:100%;background:var(--amber-light);border-radius:3px 3px 0 0;height:48%;min-height:8px;"></div>
+              <div style="font-size:8px;color:var(--text-3);font-family:var(--font-mono);">East</div>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;">
+              <div style="font-family:var(--font-mono);font-size:9px;color:var(--primary);font-weight:700;">₹38L</div>
+              <div style="flex:1;width:100%;background:var(--purple);border-radius:3px 3px 0 0;height:38%;min-height:8px;"></div>
+              <div style="font-size:8px;color:var(--text-3);font-family:var(--font-mono);">Export</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- NEW VISUAL 2: Downtime Trend -->
+        <div class="dash-cell" style="grid-column:span 2;">
+          <div class="sub-label">Downtime Events — Last 7 Days (hrs)</div>
+          <svg viewBox="0 0 400 70" preserveAspectRatio="none" style="width:100%;height:70px;">
+            <defs>
+              <linearGradient id="dtGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--red)" stop-opacity="0.2"/>
+                <stop offset="100%" stop-color="var(--red)" stop-opacity="0.02"/>
+              </linearGradient>
+            </defs>
+            <polyline points="0,55 57,40 114,48 171,30 228,35 285,20 342,28 400,60" fill="none" stroke="var(--red)" stroke-width="2"/>
+            <polygon points="0,55 57,40 114,48 171,30 228,35 285,20 342,28 400,60 400,70 0,70" fill="url(#dtGrad)"/>
+            <!-- anomaly dot M07 -->
+            <circle cx="400" cy="60" r="5" fill="var(--red)" opacity="0.8"/>
+            <text x="360" y="58" font-size="8" fill="var(--red)" font-family="monospace">M-07 ↑</text>
+          </svg>
+          <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:8px;color:var(--text-3);margin-top:3px;">
+            <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span><span>Today</span>
+          </div>
+        </div>
+
+        <!-- Defect Pareto -->
+        <div class="dash-cell" style="grid-column:span 2;">
+          <div class="sub-label">Defect Pareto — Top Causes</div>
+          <div class="pareto">
+            <div class="pareto-bar"><div class="pb-bar" style="height:80px"></div><div class="pb-val">38%</div><div class="pb-label">Dim OOT</div></div>
+            <div class="pareto-bar"><div class="pb-bar" style="height:56px"></div><div class="pb-val">26%</div><div class="pb-label">Scratch</div></div>
+            <div class="pareto-bar"><div class="pb-bar" style="height:36px;background:var(--cyan)"></div><div class="pb-val">17%</div><div class="pb-label">Burr</div></div>
+            <div class="pareto-bar"><div class="pb-bar" style="height:24px;background:var(--amber-light)"></div><div class="pb-val">11%</div><div class="pb-label">Weld</div></div>
+            <div class="pareto-bar"><div class="pb-bar" style="height:12px;background:var(--text-3)"></div><div class="pb-val">5%</div><div class="pb-label">Other</div></div>
+          </div>
+        </div>
+
+        <!-- Top SKU Sales Table -->
+        <div class="dash-cell" style="grid-column:span 4;">
+          <div class="sub-label">Top SKU Revenue Performance (MTD)</div>
+          <table class="mini-table">
+            <thead><tr><th>SKU</th><th>Units Sold</th><th>Revenue</th><th>vs Target</th><th>Margin</th><th>Trend</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr onclick="toast('SKU-A: Top performer · Demand surge +23% forecast next 30 days')">
+                <td style="font-family:var(--font-mono);font-weight:700;">SKU-A</td><td style="font-family:var(--font-mono);">1,840</td><td style="font-family:var(--font-mono);font-weight:700;color:var(--green);">₹1.28Cr</td><td style="color:var(--green);font-family:var(--font-mono);">+8.4%</td><td style="font-family:var(--font-mono);">34%</td><td>📈</td><td><span class="badge badge-ok">ON TRACK</span></td>
+              </tr>
+              <tr onclick="toast('SKU-B: Slightly below target. Sales team alerted.')">
+                <td style="font-family:var(--font-mono);font-weight:700;">SKU-B</td><td style="font-family:var(--font-mono);">1,220</td><td style="font-family:var(--font-mono);font-weight:700;color:var(--amber);">₹0.96Cr</td><td style="color:var(--amber);font-family:var(--font-mono);">-3.1%</td><td style="font-family:var(--font-mono);">28%</td><td>📊</td><td><span class="badge badge-warn">AT RISK</span></td>
+              </tr>
+              <tr onclick="toast('SKU-C: Export market strong. 19% above target.')">
+                <td style="font-family:var(--font-mono);font-weight:700;">SKU-C</td><td style="font-family:var(--font-mono);">980</td><td style="font-family:var(--font-mono);font-weight:700;color:var(--green);">₹0.84Cr</td><td style="color:var(--green);font-family:var(--font-mono);">+19%</td><td style="font-family:var(--font-mono);">41%</td><td>🚀</td><td><span class="badge badge-ok">OUTPERFORM</span></td>
+              </tr>
+              <tr onclick="toast('SKU-D: Below target. Production constraint on Line E identified.')">
+                <td style="font-family:var(--font-mono);font-weight:700;">SKU-D</td><td style="font-family:var(--font-mono);">640</td><td style="font-family:var(--font-mono);font-weight:700;color:var(--red);">₹0.52Cr</td><td style="color:var(--red);font-family:var(--font-mono);">-14%</td><td style="font-family:var(--font-mono);">22%</td><td>📉</td><td><span class="badge badge-alert">BELOW TARGET</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Summary Strip -->
+      <div class="bi-summary-strip">
+        <div class="bis-item"><span class="bis-label">Total OEE:</span><span class="bis-val" style="color:var(--primary)">87.4%</span></div>
+        <div style="width:1px;height:28px;background:var(--border);"></div>
+        <div class="bis-item"><span class="bis-label">Revenue MTD:</span><span class="bis-val" style="color:var(--green)">₹4.2 Cr</span></div>
+        <div style="width:1px;height:28px;background:var(--border);"></div>
+        <div class="bis-item"><span class="bis-label">Defect Rate:</span><span class="bis-val" style="color:var(--green)">0.8%</span></div>
+        <div style="width:1px;height:28px;background:var(--border);"></div>
+        <div class="bis-item"><span class="bis-label">Downtime:</span><span class="bis-val" style="color:var(--red)">2.4 hrs</span></div>
+        <div style="width:1px;height:28px;background:var(--border);"></div>
+        <div class="bis-item"><span class="bis-label">Energy kWh:</span><span class="bis-val" style="color:var(--amber)">847</span></div>
+        <div style="width:1px;height:28px;background:var(--border);"></div>
+        <div class="bis-item"><span class="bis-label">Units Today:</span><span class="bis-val" style="color:var(--primary)">4,821</span></div>
+        <div style="margin-left:auto;font-family:var(--font-mono);font-size:10px;color:var(--text-3);">Last updated: Today 14:32 · Azure Synapse connected</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE STUDIES -->
+  <div class="section section-gray" style="padding-top:36px;">
+    <div class="section-eyebrow"><span class="dot"></span>Case Studies</div>
+    <div class="section-head" style="font-size:32px;">BI Case Studies</div>
+    <div class="section-sub" style="margin-bottom:28px;">Real-world deployment outcomes demonstrating measurable business impact from ARTIFICX BI modules.</div>
+
+    <div class="two-col">
+      <!-- Case Study 1: Sales Analytics -->
+      <div class="cs-card">
+        <div class="cs-card-header">
+          <div class="cs-card-icon" style="background:var(--primary-dim);color:var(--primary);">💼</div>
+          <div>
+            <div class="cs-card-title">Sales Analytics — Auto-Component Manufacturer</div>
+            <div class="cs-card-sub">Tier 1 supplier · Pune · 12-month deployment</div>
+          </div>
+        </div>
+        <div class="cs-section">
+          <div class="cs-section-label">Problem Statement</div>
+          <div class="cs-section-content">Sales team had no visibility into SKU-level profitability, regional trends, or customer lifetime value. Revenue reporting was manual, 2-week delayed via Excel. No integration between production planning and actual orders — leading to 18% stockouts on top SKUs and 22% excess inventory on slow-movers. Sales forecasts were gut-based with 34% error rates.</div>
+        </div>
+        <div class="cs-section">
+          <div class="cs-section-label">Tools & Technology</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="badge badge-blue">Azure Synapse</span>
+            <span class="badge badge-blue">Power BI</span>
+            <span class="badge badge-ok">Salesforce CRM</span>
+            <span class="badge badge-purple">SAP Integration</span>
+            <span class="badge badge-blue">ARTIFICX.BI</span>
+            <span class="badge badge-warn">Prophet Forecasting</span>
+          </div>
+        </div>
+        <div class="cs-section-label" style="margin-top:12px;">Key Benefits Achieved</div>
+        <div class="cs-benefits">
+          <div class="cs-benefit"><div class="cs-benefit-val">↓ 68%</div><div class="cs-benefit-lab">Forecast Error</div></div>
+          <div class="cs-benefit"><div class="cs-benefit-val">+23%</div><div class="cs-benefit-lab">Revenue Visibility</div></div>
+          <div class="cs-benefit"><div class="cs-benefit-val">₹1.4Cr</div><div class="cs-benefit-lab">Inventory Saving</div></div>
+          <div class="cs-benefit"><div class="cs-benefit-val">Real-time</div><div class="cs-benefit-lab">Sales Reporting</div></div>
+        </div>
+      </div>
+
+      <!-- Case Study 2: Downtime Analytics -->
+      <div class="cs-card">
+        <div class="cs-card-header">
+          <div class="cs-card-icon" style="background:var(--red-dim);color:var(--red);">🔧</div>
+          <div>
+            <div class="cs-card-title">Downtime Analytics — Stamping Plant</div>
+            <div class="cs-card-sub">Automotive OEM supplier · Chennai · 9-month deployment</div>
+          </div>
+        </div>
+        <div class="cs-section">
+          <div class="cs-section-label">Problem Statement</div>
+          <div class="cs-section-content">Plant suffered 11.2 hrs/week unplanned downtime with no systematic root cause tracking. Maintenance was reactive — engineers relied on operator memory for failure history. No integration between IoT sensor data and maintenance records. Downtime cost was ₹2.2Cr/year with MTBF visibility only at monthly management reviews.</div>
+        </div>
+        <div class="cs-section">
+          <div class="cs-section-label">Tools & Technology</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="badge badge-blue">Azure IoT Hub</span>
+            <span class="badge badge-blue">Azure Time Series</span>
+            <span class="badge badge-ok">ARTIFICX.BI</span>
+            <span class="badge badge-alert">Grafana</span>
+            <span class="badge badge-purple">ML (LSTM)</span>
+            <span class="badge badge-warn">CMMS Integration</span>
+          </div>
+        </div>
+        <div class="cs-section-label" style="margin-top:12px;">Key Benefits Achieved</div>
+        <div class="cs-benefits">
+          <div class="cs-benefit"><div class="cs-benefit-val">↓ 78%</div><div class="cs-benefit-lab">Unplanned Downtime</div></div>
+          <div class="cs-benefit"><div class="cs-benefit-val">₹2.1Cr</div><div class="cs-benefit-lab">Annual Saving</div></div>
+          <div class="cs-benefit"><div class="cs-benefit-val">+48%</div><div class="cs-benefit-lab">MTBF Improvement</div></div>
+          <div class="cs-benefit"><div class="cs-benefit-val">94%</div><div class="cs-benefit-lab">Prediction Accuracy</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ ML & DATA SCIENCE ═══════════════════════════════════ -->
+<div class="page" id="page-ml">
+  <div class="section section-white">
+    <div class="section-eyebrow"><span class="dot"></span>03 — ML & Data Science Layer</div>
+    <div class="section-head">PREDICTIVE ANALYTICS & ML MODELS</div>
+    <div class="section-sub">Production-grade ML covering predictive maintenance, defect prediction, demand forecasting, energy optimization — plus sales intelligence: forecasting, product recommendation, market basket analysis, and CLV.</div>
+
+    <div class="ml-grid">
+      <!-- Model 1 -->
+      <div class="ml-card">
+        <div class="ml-card-header">
+          <div>
+            <div style="font-size:10px;color:var(--text-3);font-family:var(--font-mono);font-weight:600;margin-bottom:3px;">MODEL 01 · RANDOM FOREST + LSTM</div>
+            <div class="ml-card-title">Predictive Maintenance</div>
+          </div>
+          <span class="ml-status mcs-live">● LIVE</span>
+        </div>
+        <div style="font-size:12px;color:var(--text-2);margin-bottom:10px;line-height:1.55;">Predicts bearing/motor failures 12–72 hours before occurrence using IoT vibration FFT, temperature trends, and historical MTBF.</div>
+        <div class="metric-row">
+          <div class="metric-box"><div class="mb-val" style="color:var(--green)">94.2%</div><div class="mb-lab">Accuracy</div></div>
+          <div class="metric-box"><div class="mb-val" style="color:var(--primary)">48hrs</div><div class="mb-lab">Lead Time</div></div>
+          <div class="metric-box"><div class="mb-val" style="color:var(--green)">₹2.1Cr</div><div class="mb-lab">Save/Year</div></div>
+        </div>
+        <div class="sub-label">Feature Importances</div>
+        <div class="feat-importance">
+          <div class="fi-row"><div class="fi-name">rms_vibration</div><div class="fi-bar-bg"><div class="fi-bar" style="width:92%"></div></div><div class="fi-val">0.34</div></div>
+          <div class="fi-row"><div class="fi-name">bearing_temp</div><div class="fi-bar-bg"><div class="fi-bar" style="width:76%"></div></div><div class="fi-val">0.21</div></div>
+          <div class="fi-row"><div class="fi-name">op_hours_since_pm</div><div class="fi-bar-bg"><div class="fi-bar" style="width:62%"></div></div><div class="fi-val">0.18</div></div>
+          <div class="fi-row"><div class="fi-name">load_current</div><div class="fi-bar-bg"><div class="fi-bar" style="width:45%"></div></div><div class="fi-val">0.12</div></div>
+        </div>
+      </div>
+
+      <!-- Model 2 -->
+      <div class="ml-card">
+        <div class="ml-card-header">
+          <div>
+            <div style="font-size:10px;color:var(--text-3);font-family:var(--font-mono);font-weight:600;margin-bottom:3px;">MODEL 02 · XGBOOST + VISION AI</div>
+            <div class="ml-card-title">Defect Prediction</div>
+          </div>
+          <span class="ml-status mcs-live">● LIVE</span>
+        </div>
+        <div style="font-size:12px;color:var(--text-2);margin-bottom:10px;line-height:1.55;">Predicts product defects from process parameters before the QC station — enabling real-time process correction and scrap reduction.</div>
+        <div class="metric-row">
+          <div class="metric-box"><div class="mb-val" style="color:var(--green)">91.8%</div><div class="mb-lab">F1 Score</div></div>
+          <div class="metric-box"><div class="mb-val" style="color:var(--primary)">-62%</div><div class="mb-lab">Scrap</div></div>
+          <div class="metric-box"><div class="mb-val" style="color:var(--green)">₹84L</div><div class="mb-lab">Save/Year</div></div>
+        </div>
+        <div class="sub-label">Feature Importances</div>
+        <div class="feat-importance">
+          <div class="fi-row"><div class="fi-name">spindle_speed</div><div class="fi-bar-bg"><div class="fi-bar" style="width:88%"></div></div><div class="fi-val">0.29</div></div>
+          <div class="fi-row"><div class="fi-name">feed_rate</div><div class="fi-bar-bg"><div class="fi-bar" style="width:72%"></div></div><div class="fi-val">0.24</div></div>
+          <div class="fi-row"><div class="fi-name">coolant_temp</div><div class="fi-bar-bg"><div class="fi-bar" style="width:55%"></div></div><div class="fi-val">0.18</div></div>
+          <div class="fi-row"><div class="fi-name">tool_wear_index</div><div class="fi-bar-bg"><div class="fi-bar" style="width:40%"></div></div><div class="fi-val">0.15</div></div>
+        </div>
+      </div>
+
+      <!-- Model 3: Sales Forecasting -->
+      <div class="ml-card" style="border-top:3px solid var(--amber);">
+        <div class="ml-card-header">
+          <div>
+            <div style="font-size:10px;color:var(--amber);font-family:var(--font-mono);font-weight:700;margin-bottom:3px;">MODEL 03 · PROPHET + ARIMA · SALES</div>
+            <div class="ml-card-title">Sales Forecasting</div>
+          </div>
+          <span class="ml-status mcs-live">● LIVE</span>
+        </div>
+        <div style="font-size:12px;color:var(--text-2);margin-bottom:10px;line-height:1.55;">30/60/90-day revenue and volume forecast integrating CRM pipeline, seasonality, market signals, and production capacity for optimal planning.</div>
+        <div class="metric-row">
+          <div class="metric-box"><div class="mb-val" style="color:var(--green)">96.1%</div><div class="mb-lab">Accuracy</div></div>
+          <div class="metric-box"><div class="mb-val" style="color:var(--amber)">90 days</div><div class="mb-lab">Horizon</div></div>
+          <div class="metric-box"><div class="mb-val" style="color:var(--green)">+18%</div><div class="mb-lab">Revenue lift</div></div>
+        </div>
+        <div class="sub-label">Forecast vs Actual (30 Days)</div>
+        <div style="height:64px;background:var(--bg-2);border-radius:6px;overflow:hidden;">
+          <svg viewBox="0 0 300 64" preserveAspectRatio="none" style="width:100%;height:100%">
+            <polyline points="0,45 30,40 60,50 90,35 120,38 150,30 180,32 210,28 240,35 270,25 300,20" fill="none" stroke="var(--amber-light)" stroke-width="2"/>
+            <polyline points="240,35 270,22 300,15" fill="none" stroke="var(--green)" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <polygon points="240,35 270,14 300,6 300,28 270,30 240,35" fill="var(--green-dim)"/>
+          </svg>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:6px;font-size:9px;font-family:var(--font-mono);color:var(--text-3);">
+          <span style="color:var(--amber-light)">■ Actual</span><span style="color:var(--green)">■ Forecast</span><span style="color:var(--green);opacity:0.6">■ Confidence Band</span>
+        </div>
+      </div>
+
+      <!-- Model 4: Product Recommendation -->
+      <div class="ml-card" style="border-top:3px solid var(--cyan);">
+        <div class="ml-card-header">
+          <div>
+            <div style="font-size:10px;color:var(--cyan);font-family:var(--font-mono);font-weight:700;margin-bottom:3px;">MODEL 04 · COLLABORATIVE FILTERING · SALES</div>
+            <div class="ml-card-title">Product Recommendation</div>
+          </div>
+          <span class="ml-status mcs-live">● LIVE</span>
+        </div>
+        <div style="font-size:12px;color:var(--text-2);margin-bottom:10px;line-height:1.55;">ML-driven product recommendations for sales reps — suggests next-best product for each customer based on purchase history, segment, and affinity scoring.</div>
+        <div class="metric-row">
+          <div class="metric-box"><div class="mb-val" style="color:var(--cyan)">+31%</div><div class="mb-lab">Cross-sell Rate</div></div>
+          <div class="metric-box"><div class="mb-val" style="color:var(--green)">4.2×</div><div class="mb-lab">Recommendation CTR</div></div>
+          <div class="metric-box"><div class="mb-val" style="color:var(--green)">₹62L</div><div class="mb-lab">Add-on Revenue</div></div>
+        </div>
+        <div class="sub-label">Top Affinity Pairs (Market Basket)</div>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-top:4px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:7px 10px;background:var(--bg-2);border-radius:6px;font-size:11px;">
+            <span style="font-family:var(--font-mono);font-weight:600;">SKU-A + SKU-C</span>
+            <span style="font-family:var(--font-mono);font-size:10px;color:var(--cyan);font-weight:700;">Lift: 3.4×</span>
+            <span class="badge badge-ok">HIGH</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:7px 10px;background:var(--bg-2);border-radius:6px;font-size:11px;">
+            <span style="font-family:var(--font-mono);font-weight:600;">SKU-B + SKU-D</span>
+            <span style="font-family:var(--font-mono);font-size:10px;color:var(--cyan);font-weight:700;">Lift: 2.1×</span>
+            <span class="badge badge-warn">MEDIUM</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Model 5: CLV -->
+      <div class="ml-card" style="border-top:3px solid var(--purple);">
+        <div class="ml-card-header">
+          <div>
+            <div style="font-size:10px;color:var(--purple);font-family:var(--font-mono);font-weight:700;margin-bottom:3px;">MODEL 05 · BG/NBD + GAMMA-GAMMA · SALES</div>
+            <div class="ml-card-title">Customer Lifetime Value (CLV)</div>
+          </div>
+          <span class="ml-status mcs-training">● TRAINING</span>
+        </div>
+        <div style="font-size:12px;color:var(--text-2);margin-bottom:10px;line-height:1.55;">Predicts 12-month customer lifetime value and churn probability — enabling strategic account prioritization, at-risk customer alerts, and retention campaigns.</div>
+        <div class="metric-row">
+          <div class="metric-box"><div class="mb-val" style="color:var(--purple)">Top 20%</div><div class="mb-lab">Customers = 78% Revenue</div></div>
+          <div class="metric-box"><div class="mb-val" style="color:var(--red)">14</div><div class="mb-lab">At-Risk Accounts</div></div>
+          <div class="metric-box"><div class="mb-val" style="color:var(--green)">₹38L</div><div class="mb-lab">Retention Save</div></div>
+        </div>
+        <div class="callout" style="padding:10px 14px;margin-top:8px;">
+          <strong>CLV Segment:</strong> Champions (₹50L+), Loyalists (₹20–50L), At-Risk (↓ activity 60 days). Automated alerts trigger when a Champion's order frequency drops 40%.
+        </div>
+      </div>
+
+      <!-- Model 6: Energy -->
+      <div class="ml-card" style="border-top:3px solid var(--green);">
+        <div class="ml-card-header">
+          <div>
+            <div style="font-size:10px;color:var(--green);font-family:var(--font-mono);font-weight:600;margin-bottom:3px;">MODEL 06 · GRADIENT BOOSTING + RL</div>
+            <div class="ml-card-title">Energy Optimization</div>
+          </div>
+          <span class="ml-status mcs-testing">● TESTING</span>
+        </div>
+        <div style="font-size:12px;color:var(--text-2);margin-bottom:10px;line-height:1.55;">RL agent optimizes IoT energy load scheduling across production lines to minimize Azure-monitored peak demand charges.</div>
+        <div class="metric-row">
+          <div class="metric-box"><div class="mb-val" style="color:var(--green)">-18%</div><div class="mb-lab">Peak Demand</div></div>
+          <div class="metric-box"><div class="mb-val" style="color:var(--green)">₹42L</div><div class="mb-lab">Annual Save</div></div>
+          <div class="metric-box"><div class="mb-val" style="color:var(--amber)">Q2</div><div class="mb-lab">Go-Live</div></div>
+        </div>
+        <div style="display:flex;gap:3px;align-items:flex-end;height:50px;margin-top:8px;">
+          <div style="flex:1;background:rgba(8,145,178,0.3);height:80%;border-radius:2px;"></div>
+          <div style="flex:1;background:rgba(8,145,178,0.3);height:60%;border-radius:2px;"></div>
+          <div style="flex:1;background:rgba(220,38,38,0.4);height:100%;border-radius:2px;border:1px solid var(--red);"></div>
+          <div style="flex:1;background:rgba(8,145,178,0.3);height:70%;border-radius:2px;"></div>
+          <div style="width:12px;"></div>
+          <div style="flex:1;background:rgba(5,150,105,0.5);height:65%;border-radius:2px;"></div>
+          <div style="flex:1;background:rgba(5,150,105,0.5);height:52%;border-radius:2px;"></div>
+          <div style="flex:1;background:rgba(5,150,105,0.5);height:78%;border-radius:2px;"></div>
+          <div style="flex:1;background:rgba(5,150,105,0.5);height:60%;border-radius:2px;"></div>
+        </div>
+        <div style="display:flex;gap:16px;font-size:9px;color:var(--text-3);font-family:var(--font-mono);margin-top:5px;">
+          <span>■ <span style="color:var(--cyan)">Current</span></span>
+          <span>■ <span style="color:var(--green)">AI Optimized</span></span>
+          <span>■ <span style="color:var(--red)">Peak spike</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Use Cases -->
+    <div style="margin-top:48px;">
+      <div class="section-eyebrow" style="margin-bottom:16px;"><span class="dot"></span>Manufacturing & Sales Use Cases</div>
+      <div class="uc-grid">
+        <div class="uc-card uc-1" onclick="toast('Predictive Maintenance: ₹2.1Cr saved at Tata Motors — 78% reduction in unplanned downtime')">
+          <div class="uc-icon">🔧</div>
+          <div class="uc-title">Predictive Maintenance</div>
+          <div class="uc-desc">Predict bearing, motor, and pump failures 12–72 hours ahead using IoT vibration and temperature data.</div>
+          <div class="uc-impact green">💰 ₹2.1Cr savings/year · -78% downtime</div>
+          <div class="uc-model">Random Forest + LSTM · IoT sensor fusion</div>
+        </div>
+        <div class="uc-card uc-2" onclick="toast('Zero-Defect: 62% scrap reduction at automotive stamping plant')">
+          <div class="uc-icon">🔬</div>
+          <div class="uc-title">Zero-Defect Production</div>
+          <div class="uc-desc">Predict defects from process parameters before QC — real-time parameter correction alerts via MES.</div>
+          <div class="uc-impact green">💰 -62% scrap · First Pass Yield +8.4%</div>
+          <div class="uc-model">XGBoost · Vision AI · SPC integration</div>
+        </div>
+        <div class="uc-card uc-3" onclick="toast('Sales Forecasting: 68% forecast error reduction at electronics manufacturer')">
+          <div class="uc-icon">📈</div>
+          <div class="uc-title">Sales Forecasting</div>
+          <div class="uc-desc">30/60/90-day revenue and volume forecast integrating CRM, seasonality, and market signals.</div>
+          <div class="uc-impact blue">📊 -68% forecast error · +18% revenue accuracy</div>
+          <div class="uc-model">Prophet + ARIMA · CRM signal integration</div>
+        </div>
+        <div class="uc-card uc-4" onclick="toast('Market Basket Analysis: +31% cross-sell rate via AI product affinity recommendations')">
+          <div class="uc-icon">🛒</div>
+          <div class="uc-title">Market Basket Analysis</div>
+          <div class="uc-desc">Identify product affinities and cross-sell opportunities from order data — recommend next-best SKU to sales reps.</div>
+          <div class="uc-impact blue">📊 +31% cross-sell · Lift 3.4× top pairs</div>
+          <div class="uc-model">Apriori + Collaborative Filtering</div>
+        </div>
+        <div class="uc-card uc-5" onclick="toast('CLV: 14 at-risk strategic accounts identified. Retention saving ₹38L.')">
+          <div class="uc-icon">💎</div>
+          <div class="uc-title">Customer Lifetime Value</div>
+          <div class="uc-desc">Predict CLV and churn probability — strategic account prioritization, at-risk alerts, retention workflows.</div>
+          <div class="uc-impact amber">💰 ₹38L retention · Top 20% = 78% revenue</div>
+          <div class="uc-model">BG/NBD + Gamma-Gamma · CRM integration</div>
+        </div>
+        <div class="uc-card uc-6" onclick="toast('Product Recommendation Engine: +31% cross-sell rate for industrial components manufacturer')">
+          <div class="uc-icon">🎯</div>
+          <div class="uc-title">Product Recommendation</div>
+          <div class="uc-desc">ML engine recommends relevant products to each customer — integrated into CRM and sales dashboards.</div>
+          <div class="uc-impact green">💰 ₹62L add-on revenue · CTR 4.2×</div>
+          <div class="uc-model">Collaborative Filtering · Embedding model</div>
+        </div>
+        <div class="uc-card uc-7" onclick="toast('Smart Scheduling: 22% throughput improvement at electronics plant via AI job sequencing')">
+          <div class="uc-icon">📅</div>
+          <div class="uc-title">Smart Scheduling (MES)</div>
+          <div class="uc-desc">AI-optimized job sequencing minimizes changeover, reduces WIP, maximizes throughput — MES integrated.</div>
+          <div class="uc-impact green">💰 +22% throughput · -35% changeover</div>
+          <div class="uc-model">Reinforcement Learning · MES integration</div>
+        </div>
+        <div class="uc-card uc-8" onclick="toast('Energy ML: 18% peak demand reduction at cement plant — ₹42L annual electricity savings')">
+          <div class="uc-icon">⚡</div>
+          <div class="uc-title">Energy Intelligence</div>
+          <div class="uc-desc">IoT per-machine energy tracking, peak demand management, AI scheduling to minimize electricity cost.</div>
+          <div class="uc-impact amber">💰 -18% energy cost · ₹42L/year</div>
+          <div class="uc-model">Gradient Boosting · RL Load Optimizer</div>
+        </div>
+        <div class="uc-card uc-9" onclick="toast('Yield Optimization: +11% yield at chemical plant via Bayesian process parameter optimization')">
+          <div class="uc-icon">🏭</div>
+          <div class="uc-title">Yield Optimization</div>
+          <div class="uc-desc">Statistical DOE + ML identifies optimal process window for maximum yield — chemical, pharma, electronics.</div>
+          <div class="uc-impact green">💰 +11% yield · +₹1.8Cr margin/year</div>
+          <div class="uc-model">Response Surface · Bayesian Optimization</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ AI INTELLIGENCE ═══════════════════════════════════ -->
+<div class="page" id="page-ai">
+  <div class="section section-white" style="padding-bottom:0;">
+    <div class="section-eyebrow"><span class="dot"></span>04 — AI Intelligence Layer</div>
+    <div class="section-head">AI-POWERED PLANT & ENTERPRISE INTELLIGENCE</div>
+    <div class="section-sub">GenAI copilot, SOP bot, document validation, predictive failure detection, downtime event prediction, HR AI, and natural language querying — making every operator and executive as powerful as a data scientist.</div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 320px;margin:0 64px 64px;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lg);">
+
+    <div style="padding:28px;border-right:1px solid var(--border);background:var(--bg);">
+      <!-- NLQ -->
+      <div class="nlq-box">
+        <div class="nlq-label">⚡ ARTIFICX AI COPILOT — Ask your plant or business anything</div>
+        <input class="nlq-input" placeholder="Why did Line B OEE drop today?" id="nlqInput" onkeydown="if(event.key==='Enter')handleNLQ()">
+        <div class="nlq-chips">
+          <span class="nlq-chip" onclick="handleNLQ('Why did Line B OEE drop today?')">Why did Line B OEE drop?</span>
+          <span class="nlq-chip" onclick="handleNLQ('Which machine is most likely to fail this week?')">Failure risk this week?</span>
+          <span class="nlq-chip" onclick="handleNLQ('What is the cost of poor quality this month?')">Cost of poor quality?</span>
+          <span class="nlq-chip" onclick="handleNLQ('Recommend actions to improve OEE above 90%')">How to reach OEE 90%?</span>
+          <span class="nlq-chip" onclick="handleNLQ('Top 3 energy waste opportunities')">Energy waste?</span>
+          <span class="nlq-chip" onclick="handleNLQ('Which customers are at risk of churn?')">Customer churn risk?</span>
+        </div>
+      </div>
+      <div id="aiResponse" style="display:none;background:var(--bg-2);border:1px solid var(--primary-border);border-radius:var(--radius);padding:14px;margin-bottom:18px;font-size:12px;color:var(--text-2);line-height:1.7;"></div>
+
+      <!-- AI Insight Cards -->
+      <div class="sub-label">Auto-Generated AI Insights — Last 24 hrs</div>
+
+      <div class="ai-insight-card">
+        <span class="aic-tag aic-critical">⬛ CRITICAL · Downtime Event</span>
+        <div class="aic-title">M-07 Motor Failure — Root Cause Identified by AI</div>
+        <div class="aic-body">AI analysis of 72-hour IoT sensor history reveals cascading failure: coolant flow dropped 18% at 06:40, causing thermal runaway in motor windings by 08:15. Root cause: blocked coolant filter (last replaced 140 days ago vs 90-day PM schedule). Similar pattern preceded M-04 failure in March 2024.</div>
+        <div class="aic-footer">
+          <span class="aic-model">// PDM-MODEL-v3 · IoT HISTORIAN</span>
+          <span class="aic-conf conf-high">Confidence: 94%</span>
+          <span class="aic-cta" onclick="toast('CAPA ticket #4821 created — PM interval updated to 85 days')">→ Create CAPA</span>
+        </div>
+      </div>
+
+      <div class="ai-insight-card">
+        <span class="aic-tag aic-high">⬛ HIGH · Predictive Failure Alert</span>
+        <div class="aic-title">Bearing Failure Predicted — Motor-3, Line B (18 hrs)</div>
+        <div class="aic-body">LSTM model detects sub-harmonic vibration at 147 Hz with 12% amplitude growth over 6 days — characteristic of inner race spalling. IoT data shows 4 similar patterns historically; all preceded failure within 12–24 hours. Optimal maintenance window: 22:00 tonight during shift change.</div>
+        <div class="aic-footer">
+          <span class="aic-model">// LSTM-VIBRATION-v2 · FFT-ANALYSIS</span>
+          <span class="aic-conf conf-high">Confidence: 89%</span>
+          <span class="aic-cta" onclick="toast('Work order WO-8812 raised. Bearing 7206B ordered. Maintenance team notified.')">→ Raise WO</span>
+        </div>
+      </div>
+
+      <div class="ai-insight-card">
+        <span class="aic-tag aic-high">⬛ HIGH · Downtime Event Prediction</span>
+        <div class="aic-title">Downtime Event Predicted — Hydraulic Pump HP-02, Line E (72 hrs)</div>
+        <div class="aic-body">IoT pressure sensor shows intermittent fluctuations ±12% from nominal. AI cross-references MES maintenance logs: HP-02 due for seal replacement (overdue 18 days). Historical data shows 82% of similar pressure deviation patterns result in pump failure within 48–96 hrs.</div>
+        <div class="aic-footer">
+          <span class="aic-model">// ANOMALY-DETECT-v4 · MES-CROSS-REF</span>
+          <span class="aic-conf conf-med">Confidence: 82%</span>
+          <span class="aic-cta" onclick="toast('Preventive maintenance scheduled for HP-02. Seal kit PR-2890 raised.')">→ Schedule PM</span>
+        </div>
+      </div>
+
+      <div class="ai-insight-card">
+        <span class="aic-tag aic-med">⬛ MEDIUM · Sales Intelligence</span>
+        <div class="aic-title">Demand Surge — SKU-A +23% Next 30 Days</div>
+        <div class="aic-body">Forecasting model integrates CRM pipeline, seasonal index, and market signals. SKU-A demand projected +23% in next 30 days. Current raw material stock covers 18 days. Recommend pre-positioning 35% additional stock by Day 8 to avoid stockout and ₹85K daily lost revenue.</div>
+        <div class="aic-footer">
+          <span class="aic-model">// PROPHET-DEMAND-v2 · CRM-SIGNAL</span>
+          <span class="aic-conf conf-high">Confidence: 91%</span>
+          <span class="aic-cta" onclick="toast('Purchase requisition PR-2241 raised for additional SKU-A stock. Delivery Day 6.')">→ Raise PR</span>
+        </div>
+      </div>
+
+      <div class="ai-insight-card">
+        <span class="aic-tag aic-info">⬛ INFO · Quality Signal</span>
+        <div class="aic-title">Dimension OOT Correlation: Tool Wear on Cell-C3</div>
+        <div class="aic-body">38% of dimensional defects correlate with Cell-C3 tool wear index &gt;0.78. Defect probability increases 3.2× when feed rate exceeds 0.18 mm/rev with worn tools. AI recommends immediate tool change + feed rate reduction to 0.14 mm/rev to prevent quality escape.</div>
+        <div class="aic-footer">
+          <span class="aic-model">// DEFECT-PRED-v4 · SPC-CORRELATION</span>
+          <span class="aic-conf conf-high">Confidence: 86%</span>
+          <span class="aic-cta" onclick="toast('Process change alert sent to Cell-C3 operator. Tool change scheduled.')">→ Alert Operator</span>
+        </div>
+      </div>
+
+      <!-- AI Applications Grid -->
+      <div style="margin-top:24px;">
+        <div class="sub-label">AI Application Suite</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+          <div style="background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius);padding:14px;cursor:pointer;" onclick="toast('SOP Bot: AI answers standard operating procedure questions from operators in natural language — reduces training time 60%')">
+            <div style="font-size:18px;margin-bottom:6px;">📋</div>
+            <div style="font-size:12px;font-weight:700;margin-bottom:3px;">SOP Bot</div>
+            <div style="font-size:10px;color:var(--text-2);">AI-powered SOP assistant for operators. Instant answers, no manual searching.</div>
+            <div style="margin-top:6px;font-family:var(--font-mono);font-size:9px;color:var(--green);font-weight:700;">-60% training time</div>
+          </div>
+          <div style="background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius);padding:14px;cursor:pointer;" onclick="toast('Document Validation: AI validates quality certs, supplier docs, compliance records — reduces manual review by 80%')">
+            <div style="font-size:18px;margin-bottom:6px;">✅</div>
+            <div style="font-size:12px;font-weight:700;margin-bottom:3px;">Document Validation</div>
+            <div style="font-size:10px;color:var(--text-2);">AI validates quality certs, supplier docs, and compliance records automatically.</div>
+            <div style="margin-top:6px;font-family:var(--font-mono);font-size:9px;color:var(--green);font-weight:700;">-80% manual review</div>
+          </div>
+          <div style="background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius);padding:14px;cursor:pointer;" onclick="toast('Enterprise Chatbot: Multi-department chatbot for HR, ops, quality, sales — reduces internal query resolution time')">
+            <div style="font-size:18px;margin-bottom:6px;">💬</div>
+            <div style="font-size:12px;font-weight:700;margin-bottom:3px;">Enterprise Chatbot</div>
+            <div style="font-size:10px;color:var(--text-2);">Multi-department AI for HR, operations, quality, sales queries.</div>
+            <div style="margin-top:6px;font-family:var(--font-mono);font-size:9px;color:var(--primary);font-weight:700;">24/7 availability</div>
+          </div>
+          <div style="background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius);padding:14px;cursor:pointer;" onclick="toast('HR AI: JD creation, resume screening, competency matching — reduces hiring time 45%. JD generated in 30 seconds.')">
+            <div style="font-size:18px;margin-bottom:6px;">👥</div>
+            <div style="font-size:12px;font-weight:700;margin-bottom:3px;">HR AI (JD Creation)</div>
+            <div style="font-size:10px;color:var(--text-2);">Auto-generate JDs, screen resumes, match competencies, onboard faster.</div>
+            <div style="margin-top:6px;font-family:var(--font-mono);font-size:9px;color:var(--purple);font-weight:700;">-45% hiring time</div>
+          </div>
+          <div style="background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius);padding:14px;cursor:pointer;" onclick="toast('Predictive Failure: IoT sensor fusion + LSTM detects failure signatures 12–72hrs ahead across 40+ machine types')">
+            <div style="font-size:18px;margin-bottom:6px;">🔮</div>
+            <div style="font-size:12px;font-weight:700;margin-bottom:3px;">Predictive Failure</div>
+            <div style="font-size:10px;color:var(--text-2);">IoT + LSTM detects failure signatures 12–72hrs ahead across all critical assets.</div>
+            <div style="margin-top:6px;font-family:var(--font-mono);font-size:9px;color:var(--red);font-weight:700;">94% accuracy</div>
+          </div>
+          <div style="background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius);padding:14px;cursor:pointer;" onclick="toast('Downtime Event Prediction: Predicts downtime events 48–96hrs ahead using IoT pressure, vibration, temperature multi-sensor fusion')">
+            <div style="font-size:18px;margin-bottom:6px;">⏱️</div>
+            <div style="font-size:12px;font-weight:700;margin-bottom:3px;">Downtime Prediction</div>
+            <div style="font-size:10px;color:var(--text-2);">Predict downtime events 48–96hrs ahead. Schedule PM proactively.</div>
+            <div style="margin-top:6px;font-family:var(--font-mono);font-size:9px;color:var(--amber);font-weight:700;">-78% unplanned DT</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Panel -->
+    <div style="padding:22px;background:var(--bg-2);">
+      <div class="sub-label">Prescriptive Action Engine</div>
+      <div class="action-card action-card-green">
+        <div class="ac-head"><span class="ac-icon">🔧</span><span class="ac-title">Schedule PM: Motor-3 Line B</span><span class="ac-savings">Save ₹22K</span></div>
+        <div class="ac-desc">Replace bearing 7206B during tonight's 22:00 shift change. Prevents 4hr unplanned downtime.</div>
+        <button class="ac-btn" onclick="toast('✅ WO-8812 raised. Maintenance team notified via SMS.')">EXECUTE →</button>
+      </div>
+      <div class="action-card action-card-blue">
+        <div class="ac-head"><span class="ac-icon">🔩</span><span class="ac-title">Reduce Feed Rate: Cell-C3</span><span class="ac-savings">Save ₹8K</span></div>
+        <div class="ac-desc">Reduce feed rate 0.18→0.14 mm/rev until tool changed. Prevents 38% of current defects.</div>
+        <button class="ac-btn" onclick="toast('✅ Parameter change alert sent to Cell-C3 operator.')">EXECUTE →</button>
+      </div>
+      <div class="action-card action-card-amber">
+        <div class="ac-head"><span class="ac-icon">📦</span><span class="ac-title">Pre-stock SKU-A</span><span class="ac-savings">Avoid ₹85K loss</span></div>
+        <div class="ac-desc">Order 35% additional raw material for SKU-A by Day 8 to cover projected demand surge.</div>
+        <button class="ac-btn" style="background:var(--amber);" onclick="toast('✅ PR-2241 submitted. Expected delivery Day 6.')">EXECUTE →</button>
+      </div>
+      <div class="action-card action-card-green">
+        <div class="ac-head"><span class="ac-icon">⚡</span><span class="ac-title">Load Balance: Line C Peak</span><span class="ac-savings">Save ₹4K today</span></div>
+        <div class="ac-desc">Delay Line C high-load cycle 45 min to avoid 14:00–15:00 peak tariff window.</div>
+        <button class="ac-btn" onclick="toast('✅ Line C scheduling adjusted. Energy saving ₹4,100 projected.')">EXECUTE →</button>
+      </div>
+
+      <div style="margin-top:20px;" class="sub-label">AI Summary — Today</div>
+      <div style="background:var(--steel-dark);border-radius:var(--radius);padding:14px;font-size:11px;color:rgba(255,255,255,0.7);line-height:1.9;font-family:var(--font-mono);">
+        <span style="color:var(--green-light)">&gt;&gt;</span> TOTAL ACTIONS: 6<br>
+        <span style="color:var(--green-light)">&gt;&gt;</span> SAVINGS AVAILABLE: ₹1,19,100<br>
+        <span style="color:var(--green-light)">&gt;&gt;</span> ACTIONS AUTO-TAKEN: 2<br>
+        <span style="color:var(--amber-light)">&gt;&gt;</span> PENDING APPROVAL: 4<br>
+        <span style="color:var(--green-light)">&gt;&gt;</span> AI CONFIDENCE AVG: 89.2%<br>
+        <span style="color:var(--red)">&gt;&gt;</span> NEXT RISK: Motor-3 @ 22:00<br>
+        <span style="color:var(--cyan)">&gt;&gt;</span> PLATFORM: Azure OpenAI GPT-4
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ PROCESS EXCELLENCE ═══════════════════════════════════ -->
+<div class="page" id="page-pe">
+  <div class="section section-white">
+    <div class="section-eyebrow"><span class="dot"></span>05 — Process Excellence Layer</div>
+    <div class="section-head">PROCESS EXCELLENCE & CONTINUOUS IMPROVEMENT</div>
+    <div class="section-sub">DMAIC Six Sigma + Lean / Kaizen + Value Stream Mapping + data-driven Continuous Improvement — turning insights into sustained operational gains with AI acceleration.</div>
+
+    <div class="pe-grid">
+
+      <!-- OEE Decomposition -->
+      <div class="pe-card">
+        <div class="pe-card-title">📊 OEE Decomposition</div>
+        <div class="pe-card-sub">// Availability × Performance × Quality — real-time per line</div>
+        <div class="oee-display">
+          <div class="oee-comp"><div class="oee-comp-val" style="color:var(--green)">91.2%</div><div class="oee-comp-lab">Availability</div></div>
+          <div class="oee-comp"><div class="oee-comp-val" style="color:var(--amber)">95.8%</div><div class="oee-comp-lab">Performance</div></div>
+          <div class="oee-comp"><div class="oee-comp-val" style="color:var(--green)">99.2%</div><div class="oee-comp-lab">Quality</div></div>
+          <div class="oee-comp oee-total"><div class="oee-comp-val">87.4%</div><div class="oee-comp-lab">PLANT OEE — Target: 90%</div></div>
+        </div>
+        <div class="callout">
+          <strong>AI Insight:</strong> Availability is the primary OEE loss driver (8.8%). Predictive maintenance projected to recover 4.2% OEE points = <strong>₹1.8Cr annually</strong>. MES shift-level drill-down enabled.
+        </div>
+      </div>
+
+      <!-- DMAIC Framework -->
+      <div class="pe-card">
+        <div class="pe-card-title">⬡ DMAIC Six Sigma</div>
+        <div class="pe-card-sub">// AI-accelerated Six Sigma — weeks compressed into hours</div>
+        <div class="dmaic">
+          <div class="dmaic-phase dmaic-d" onclick="toast('Define: AI auto-populates project charter from defect history, MES data, and cost analytics')">
+            <div class="dmaic-letter">D</div>
+            <div class="dmaic-name">Define</div>
+            <div class="dmaic-desc">Auto-generated problem statement. CTQs from data.</div>
+          </div>
+          <div class="dmaic-phase dmaic-m" onclick="toast('Measure: MSA, Cpk, control charts generated automatically from IoT sensor and MES data')">
+            <div class="dmaic-letter">M</div>
+            <div class="dmaic-name">Measure</div>
+            <div class="dmaic-desc">SPC, Cpk, MSA automated. MES baseline established.</div>
+          </div>
+          <div class="dmaic-phase dmaic-a" onclick="toast('Analyze: ML identifies root causes from multi-variate IoT sensor data — weeks of analysis in minutes')">
+            <div class="dmaic-letter">A</div>
+            <div class="dmaic-name">Analyze</div>
+            <div class="dmaic-desc">ML root cause mining. Fishbone auto-populated from IoT data.</div>
+          </div>
+          <div class="dmaic-phase dmaic-i" onclick="toast('Improve: DOE + Bayesian optimization finds optimal settings. Validated in digital twin before production.')">
+            <div class="dmaic-letter">I</div>
+            <div class="dmaic-name">Improve</div>
+            <div class="dmaic-desc">DOE + Bayesian optimization. Digital twin testing before go-live.</div>
+          </div>
+          <div class="dmaic-phase dmaic-c" onclick="toast('Control: Real-time SPC monitoring with AI alerts on deviation. MES parameter locks enforced.')">
+            <div class="dmaic-letter">C</div>
+            <div class="dmaic-name">Control</div>
+            <div class="dmaic-desc">24/7 SPC monitoring. MES parameter locks. AI deviation alerts.</div>
+          </div>
+        </div>
+        <div class="callout callout-amber" style="margin-top:12px;">
+          <strong>Six Sigma Impact:</strong> 3 active DMAIC projects in Q1. Avg project cycle time reduced from 12 weeks to 3 weeks using AI-assisted measure and analyze phases. Projected ₹84L from current projects.
+        </div>
+      </div>
+
+      <!-- Kaizen Tools -->
+      <div class="pe-card" style="grid-column:span 2;">
+        <div class="pe-card-title">🔄 Kaizen & Lean Toolkit</div>
+        <div class="pe-card-sub">// Continuous improvement culture — data-driven, AI-measured, digitally tracked</div>
+        <div class="kaizen-grid">
+          <div class="kaizen-card" onclick="toast('Kaizen Events: Digital Kaizen board — event creation, tracking, impact measurement, closure with ROI calculation')">
+            <div class="kaizen-icon">⚡</div>
+            <div class="kaizen-name">Kaizen Events</div>
+            <div class="kaizen-desc">Digital event tracking with impact measurement and ROI calculation per improvement.</div>
+          </div>
+          <div class="kaizen-card" onclick="toast('5S Audit: Digital 5S audit checklist with photo evidence, scoring, trend tracking, and action plans')">
+            <div class="kaizen-icon">🗂️</div>
+            <div class="kaizen-name">5S Digital Audit</div>
+            <div class="kaizen-desc">Photo-based 5S scoring, trend tracking, and AI-generated improvement suggestions.</div>
+          </div>
+          <div class="kaizen-card" onclick="toast('VSM: AI-generated Value Stream Maps from MES data — bottleneck identification and waste quantification automatically')">
+            <div class="kaizen-icon">🗺️</div>
+            <div class="kaizen-name">AI-Generated VSM</div>
+            <div class="kaizen-desc">Auto-generated Value Stream Maps from MES + IoT data with bottleneck identification.</div>
+          </div>
+          <div class="kaizen-card" onclick="toast('SMED: Single-Minute Exchange of Die — AI analyzes changeover video and recommends parallel task optimization')">
+            <div class="kaizen-icon">⏱️</div>
+            <div class="kaizen-name">SMED Optimizer</div>
+            <div class="kaizen-desc">AI-assisted changeover analysis. Recommends parallel task sequences for faster changeover.</div>
+          </div>
+          <div class="kaizen-card" onclick="toast('Poka-Yoke: IoT-based error proofing — sensor triggers alerts when process deviates from standard, prevents defects')">
+            <div class="kaizen-icon">🛡️</div>
+            <div class="kaizen-name">Poka-Yoke (IoT)</div>
+            <div class="kaizen-desc">IoT sensor-based error proofing — prevents defects before they occur at source.</div>
+          </div>
+          <div class="kaizen-card" onclick="toast('Hoshin Kanri: Strategy deployment tracker — connect plant KPIs to company goals with catchball communication')">
+            <div class="kaizen-icon">🎯</div>
+            <div class="kaizen-name">Hoshin Kanri</div>
+            <div class="kaizen-desc">Strategy deployment tracker — connects plant KPIs to company goals with visual cascading.</div>
+          </div>
+          <div class="kaizen-card" onclick="toast('TPM: Total Productive Maintenance — planned maintenance tracking, AM steps, MTBF/MTTR reporting per machine')">
+            <div class="kaizen-icon">🔧</div>
+            <div class="kaizen-name">TPM Tracker</div>
+            <div class="kaizen-desc">Planned maintenance tracking, Autonomous Maintenance steps, MTBF/MTTR reporting.</div>
+          </div>
+          <div class="kaizen-card" onclick="toast('CI Idea Bank: Employee suggestion system with AI impact scoring and implementation tracking — gamified engagement')">
+            <div class="kaizen-icon">💡</div>
+            <div class="kaizen-name">CI Idea Bank</div>
+            <div class="kaizen-desc">Employee suggestion system with AI impact scoring and gamified engagement tracking.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VSM -->
+      <div class="pe-card" style="grid-column:span 2;">
+        <div class="pe-card-title">🗺️ Value Stream Map — CNC Assembly Line</div>
+        <div class="pe-card-sub">// AI-generated VSM with bottleneck identification and waste quantification from MES data</div>
+        <div class="vsm">
+          <div class="vsm-step"><div class="vsm-step-name">Raw Material</div><div class="vsm-step-ct">CT: 0 min</div><div class="vsm-step-util">WIP: 450</div></div>
+          <div style="display:flex;flex-direction:column;align-items:center;"><div class="vsm-arrow">→</div><div class="vsm-wip">WIP: 80</div></div>
+          <div class="vsm-step"><div class="vsm-step-name">Machining</div><div class="vsm-step-ct" style="color:var(--green)">CT: 4.2 min</div><div class="vsm-step-util">Util: 88%</div></div>
+          <div style="display:flex;flex-direction:column;align-items:center;"><div class="vsm-arrow">→</div><div class="vsm-wip">WIP: 220</div></div>
+          <div class="vsm-step bottleneck"><div class="vsm-step-name">Assembly 🔴</div><div class="vsm-step-ct" style="color:var(--red)">CT: 8.8 min</div><div class="vsm-step-util">Util: 97%</div></div>
+          <div style="display:flex;flex-direction:column;align-items:center;"><div class="vsm-arrow">→</div><div class="vsm-wip">WIP: 310</div></div>
+          <div class="vsm-step"><div class="vsm-step-name">Inspection</div><div class="vsm-step-ct">CT: 2.1 min</div><div class="vsm-step-util">Util: 72%</div></div>
+          <div style="display:flex;flex-direction:column;align-items:center;"><div class="vsm-arrow">→</div><div class="vsm-wip">WIP: 45</div></div>
+          <div class="vsm-step"><div class="vsm-step-name">Packaging</div><div class="vsm-step-ct">CT: 1.8 min</div><div class="vsm-step-util">Util: 68%</div></div>
+          <div class="vsm-arrow">→</div>
+          <div class="vsm-step" style="border-color:var(--green);background:#f0fdf4;"><div class="vsm-step-name">Dispatch</div><div class="vsm-step-ct" style="color:var(--green)">OTD: 94%</div><div class="vsm-step-util">Customer</div></div>
+        </div>
+        <div class="callout callout-amber">
+          <strong>AI Bottleneck:</strong> Assembly station is the throughput constraint (CT 8.8 min vs takt time 7.2 min). WIP buffer 310 pcs = 2.7 hrs hidden inventory cost. Recommendation: Add 1 operator or automate fastener torquing → +14% throughput → <strong>₹28L annual savings</strong>.
+        </div>
+      </div>
+
+      <!-- Before/After Improvements -->
+      <div class="pe-card" style="grid-column:span 2;">
+        <div class="pe-card-title">📈 Data-Driven Improvements — Before vs After ARTIFICX</div>
+        <div class="pe-card-sub">// Typical results within 12 months of full platform deployment</div>
+        <table class="improvement-table">
+          <thead>
+            <tr><th>KPI</th><th>Baseline (Before)</th><th>After ARTIFICX</th><th>Improvement</th><th>Annual Saving</th></tr>
+          </thead>
+          <tbody>
+            <tr onclick="toast('OEE driven by predictive maintenance reducing unplanned downtime 78%')">
+              <td style="font-weight:600;">Overall OEE</td><td class="imp-before">76.2%</td><td class="imp-after">87.4%</td><td style="color:var(--green);font-weight:700;">+11.2 pts</td><td class="imp-saving">₹1.8 Cr</td>
+            </tr>
+            <tr onclick="toast('Unplanned downtime reduction via predictive maintenance and smart alerts')">
+              <td style="font-weight:600;">Unplanned Downtime</td><td class="imp-before">11.2 hrs/week</td><td class="imp-after">2.4 hrs/week</td><td style="color:var(--green);font-weight:700;">-78%</td><td class="imp-saving">₹2.1 Cr</td>
+            </tr>
+            <tr onclick="toast('Defect rate reduction using ML defect prediction and real-time process control')">
+              <td style="font-weight:600;">Defect Rate</td><td class="imp-before">2.8%</td><td class="imp-after">0.8%</td><td style="color:var(--green);font-weight:700;">-71%</td><td class="imp-saving">₹84 L</td>
+            </tr>
+            <tr onclick="toast('Sales forecast error reduction via Prophet + ARIMA + CRM integration')">
+              <td style="font-weight:600;">Sales Forecast Error</td><td class="imp-before">34%</td><td class="imp-after">10.8%</td><td style="color:var(--green);font-weight:700;">-68%</td><td class="imp-saving">₹1.4 Cr</td>
+            </tr>
+            <tr onclick="toast('Inventory reduction via ML demand forecasting and auto-replenishment')">
+              <td style="font-weight:600;">Inventory (Days)</td><td class="imp-before">42 days</td><td class="imp-after">29 days</td><td style="color:var(--green);font-weight:700;">-31%</td><td class="imp-saving">₹62 L</td>
+            </tr>
+            <tr onclick="toast('Energy reduction via AI IoT load scheduling and peak demand management')">
+              <td style="font-weight:600;">Energy Cost/Unit</td><td class="imp-before">₹8.40</td><td class="imp-after">₹6.90</td><td style="color:var(--green);font-weight:700;">-18%</td><td class="imp-saving">₹42 L</td>
+            </tr>
+            <tr onclick="toast('Throughput improvement from smart MES scheduling and bottleneck elimination')">
+              <td style="font-weight:600;">Throughput</td><td class="imp-before">4,100 units/day</td><td class="imp-after">4,821 units/day</td><td style="color:var(--green);font-weight:700;">+17.6%</td><td class="imp-saving">₹2.4 Cr</td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="margin-top:14px;padding:14px 18px;background:var(--green-dim);border:1px solid var(--green-border);border-radius:var(--radius);display:flex;justify-content:space-between;align-items:center;">
+          <div style="font-family:var(--font-display);font-size:20px;font-weight:800;color:var(--green)">TOTAL ANNUAL BENEFIT: ₹9.2+ CRORE</div>
+          <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-3);">Per plant · Medium-scale manufacturing · Year 1</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ TECH STACK ═══════════════════════════════════ -->
+<div class="page" id="page-tech">
+  <div class="section section-white">
+    <div class="section-eyebrow"><span class="dot"></span>06 — Technology Stack</div>
+    <div class="section-head">RECOMMENDED TECH STACK</div>
+    <div class="section-sub">Azure-first cloud architecture for data storage and processing. Open-source where possible, cloud-agnostic at edge, industrial-grade reliability. Built for manufacturing context — low-latency IoT edge + scalable Azure cloud.</div>
+
+    <div style="display:inline-flex;align-items:center;gap:10px;padding:10px 18px;background:var(--azure-dim);border:1px solid rgba(0,120,212,0.25);border-radius:var(--radius);margin-bottom:32px;">
+      <span style="font-size:18px;">☁️</span>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--azure);">Primary Cloud: Microsoft Azure</div>
+        <div style="font-size:11px;color:var(--text-2);">Azure IoT Hub · Azure Synapse · Azure ML · Azure OpenAI · Azure Data Factory · Azure Data Lake Gen2</div>
+      </div>
+    </div>
+
+    <div class="tech-grid">
+
+      <div class="tech-category azure-highlight">
+        <div class="tc-header">
+          <span class="tc-icon">📡</span>
+          <span class="tc-title">Data Collection & IoT</span>
+          <span class="tc-badge" style="background:var(--azure-dim);color:var(--azure);">Azure IoT</span>
+        </div>
+        <div class="tc-item"><span class="tc-item-dot" style="background:var(--cyan);"></span><div><div class="tc-item-name">Azure IoT Hub</div><div class="tc-item-use">IoT device management & ingest</div></div></div>
+        <div class="tc-item"><span class="tc-item-dot" style="background:var(--primary);"></span><div><div class="tc-item-name">OPC-UA / Kepware</div><div class="tc-item-use">PLC/SCADA bridge</div></div></div>
+        <div class="tc-item"><span class="tc-item-dot" style="background:var(--green);"></span><div><div class="tc-item-name">Apache Kafka (Azure Event Hubs)</div><div class="tc-item-use">Sensor streaming pipeline</div></div></div>
+        <div class="tc-item"><span class="tc-item-dot" style="background:var(--amber);"></span><div><div class="tc-item-name">Node-RED (Edge Gateway)</div><div class="tc-item-use">IoT edge processing & routing</div></div></div>
+        <div class="tc-item"><span class="tc-item-dot" style="background:var(--purple);"></span><div><div class="tc-item-name">Azure Digital Twins</div><div class="tc-item-use">Digital twin & IoT modeling</div></div></div>
+      </div>
+
+      <div class="tech-category azure-highlight">
+        <div class="tc-header">
+          <span class="tc-icon">💾</span>
+          <span class="tc-title">Data Storage (Azure)</span>
+          <span class="tc-badge" style="background:var(--azure-dim);color:var(--azure);">Azure Data</span>
+        </div>
+        <div class="tc-item"><span class="tc-item-dot" style="background:var(--azure);"></span><div><div class="tc-item-name">Azure Data Lake Gen2</div><div class="tc-item-use">Primary data lake — all raw + processed data</div></div></div>
+        <div class="tc-item"><span class="tc-item-dot" style="background:var(--azure);"></span><div><div class="tc-item-name">Azure Synapse Analytics</div><div class="tc-item-use">Enterprise data warehouse + analytics</div></div></div>
+        <div class="tc-item"><span class="tc-item-dot" style="background:var(--cyan);"></span><div><div class="tc-item-name">Azure Time Series Insights</div><div class="tc-item-use">IoT time-series storage & query</div></div></div>
+        <div class="tc-item"><span class="tc-item-dot" style="background:var(--primary);"></span><div><div class="tc-item-name">Azure SQL Database</div><div class="tc-item-use">Operational & transactional data</div></div></div>
+        <div class="tc-item"><span class="tc-item-dot" style="background:var(--green);"></span><div><div class="tc-item-name">Azure Cosmos DB</div><div class="tc-item-use">IoT telemetry, real-time docs</div></div></div>
+      </div>
+
+      <div class="tech-category azure-highlight">
+        <div class="tc-header">
+          <span class="tc-icon">⚙️</span>
+          <span class="tc-title">Data Processing (Azure)</span>
+          <span class="tc-badge" style="background:var(--azure-dim);color:var(--azure);">Azure Compute</span>
+        </div>
+        <div class="tc-item"><span class="tc-item-dot" style="background:var(--azure);"></span><div><div class="tc-item-name">Azure Data Factory</div><div class="tc-item-use">ETL/ELT pipeline orchestration</div></div></div>
+        <div class="tc-item"><span class="tc-item-dot" style="background:var(--azure);"></span><div><div class="tc-item-name">Azure Databricks</div><div class="tc-item-use">Spark-based big data processing</div></div></div>
+        <div class="tc-item"><span class="tc-item-dot" style="background:var(--cyan);"></span><div><div class="tc-item-name">Azure Stream Analytics</div><div class="tc-item-use">Real-time IoT stream processing</div></div></div>
+        <div class="tc-item"><span class="tc-item-dot" style="background:var(--green);"></span><div><div class="tc-item-name">dbt (on Azure)</div><div class="tc-item-use">Data transformation & modeling</div></div></div>
+        <div class="tc-item"><span class="tc-item-dot" style="background:var(--purple);"></span><div><div class="tc-item-name">Azure Purview</div><div class="tc-item-use">Data governance & catalog</div></div></div>
+      </div>
+
+      <div class="tech-category">
+        <div class="tc-header">
+          <span class="tc-icon">🤖</span>
+          <span class="tc-title">ML / AI (Azure)</span>
+          <span class="tc-badge" style="background:var(--azure-dim);color:var(--azure);">Azure AI</span>
+        </div>
+        <div class="tc-item"><span class="tc-item-dot" style="background:var(--azure);"></span><div><div class="tc-item-name">Azure Machine Learning</div><div class="tc-item-use">ML training, deployment, MLOps</div></div></div>
+        <div class="tc-item"><span class="tc-item-dot" style="background:var(--azure);"></span><div><div class="tc-item-name">Azure OpenAI (GPT-4)</div><div class="tc-item-use">GenAI copilot, SOP bot, chatbot</div></div></div>
+        <div class="tc-item"><span class="tc-item-dot" style="background:var(--primary);"></span><div><div class="tc-item-name">Python · scikit-learn · XGBoost</div><div class="tc-item-use">ML modeling stack</div></div></div>
+        <div class="tc-item"><span class="tc-item-dot" style="background:var(--green);"></span><div><div class="tc-item-name">TensorFlow / PyTorch</div><div class="tc-item-use">LSTM, deep learning models</div></div></div>
+        <div class="tc-item"><span class="tc-item-dot" style="background:var(--amber);"></span><div><div class="tc-item-name">MLflow (on Azure ML)</div><div class="tc-item-use">Experiment tracking & model registry</div></div></div>
+      </div>
+
+      <div class="tech-category">
+        <div class="tc-header">
+          <span class="tc-icon">📊</span>
+          <span class="tc-title">BI & Visualization</span>
+        </div>
+        <div class="tc-item"><span class="tc-item-dot" style="background:var(--azure);"></span><div><div class="tc-item-name">Microsoft Power BI</div><div class="tc-item-use">Executive BI, Azure-native</div></div></div>
+        <div class="tc-item"><span class="tc-item-dot" style="background:var(--primary);"></span><div><div class="tc-item-name">Grafana (Azure Monitor)</div><div class="tc-item-use">Real-time IoT, OEE dashboards</div></div></div>
+        <div class="tc-item"><span class="tc-item-dot" style="background:var(--green);"></span><div><div class="tc-item-name">Apache Superset</div><div class="tc-item-use">Self-service analytics</div></div></div>
+        <div class="tc-item"><span class="tc-item-dot" style="background:var(--cyan);"></span><div><div class="tc-item-name">React + D3.js / Recharts</div><div class="tc-item-use">Custom ARTIFICX dashboards</div></div></div>
+        <div class="tc-item"><span class="tc-item-dot" style="background:var(--purple);"></span><div><div class="tc-item-name">Mobile PWA (React Native)</div><div class="tc-item-use">Operator & manager mobile app</div></div></div>
+      </div>
+
+      <div class="tech-category">
+        <div class="tc-header">
+          <span class="tc-icon">🏗️</span>
+          <span class="tc-title">Infrastructure & DevOps</span>
+        </div>
+        <div class="tc-item"><span class="tc-item-dot" style="background:var(--azure);"></span><div><div class="tc-item-name">Microsoft Azure (Primary)</div><div class="tc-item-use">Cloud platform — all services</div></div></div>
+        <div class="tc-item"><span class="tc-item-dot" style="background:var(--primary);"></span><div><div class="tc-item-name">Docker + Azure Kubernetes (AKS)</div><div class="tc-item-use">Container orchestration</div></div></div>
+        <div class="tc-item"><span class="tc-item-dot" style="background:var(--green);"></span><div><div class="tc-item-name">Azure DevOps / GitHub Actions</div><div class="tc-item-use">CI/CD pipeline automation</div></div></div>
+        <div class="tc-item"><span class="tc-item-dot" style="background:var(--red);"></span><div><div class="tc-item-name">Azure Key Vault / AAD</div><div class="tc-item-use">Security, secrets, IAM</div></div></div>
+        <div class="tc-item"><span class="tc-item-dot" style="background:var(--amber);"></span><div><div class="tc-item-name">Edge Server (On-Prem + Azure Arc)</div><div class="tc-item-use">Low-latency edge + hybrid cloud</div></div></div>
+      </div>
+    </div>
+
+    <div class="callout callout-amber" style="margin-top:28px;">
+      <strong>MVP Principle:</strong> Start lean on Azure. MVP uses <strong>Azure IoT Hub + Azure Time Series</strong> for IoT ingestion, <strong>Azure SQL + Data Lake Gen2</strong> for storage, <strong>Azure ML</strong> for the first 2 ML models, <strong>Power BI</strong> for dashboards, and <strong>Azure OpenAI</strong> for the GenAI copilot. Total MVP Azure cost: <strong>₹12,000–18,000/month</strong>. Scale on demand with Databricks and Synapse.
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ INVESTOR ROI ═══════════════════════════════════ -->
+<div class="page" id="page-investor">
+  <div class="section section-white">
+    <div class="section-eyebrow"><span class="dot"></span>07 — Investor Presentation</div>
+    <div class="section-head">GLOBAL MARKET OPPORTUNITY & ROI</div>
+    <div class="section-sub">Manufacturing intelligence is one of the largest untapped AI markets globally. Research-backed global data, clear ROI case, and a 180-day path to first revenue.</div>
+
+    <!-- ROI Cards -->
+    <div class="roi-grid">
+      <div class="roi-card">
+        <div class="roi-num">₹9.2<span class="roi-unit">Cr</span></div>
+        <div class="roi-label">Annual benefit per plant (Year 1)</div>
+        <div class="roi-source">// Downtime + Quality + Sales + Energy + Inventory</div>
+      </div>
+      <div class="roi-card">
+        <div class="roi-num">7.4<span class="roi-unit">×</span></div>
+        <div class="roi-label">Average ROI — Year 1 deployment</div>
+        <div class="roi-source">// ₹9.2Cr benefit / ₹1.25Cr platform cost</div>
+      </div>
+      <div class="roi-card">
+        <div class="roi-num" style="color:var(--amber);">4.2<span class="roi-unit" style="color:var(--amber);">mo</span></div>
+        <div class="roi-label" >Payback period</div>
+        <div class="roi-source">// Break-even typically in &lt;5 months</div>
+      </div>
+    </div>
+
+    <div class="two-col" style="gap:36px;margin-bottom:36px;">
+      <!-- Market Opportunity -->
+      <div>
+        <div class="sub-label">Global Market Opportunity (Research-Backed)</div>
+        <div class="market-bar">
+          <div class="mb-label"><span class="mb-label-name">Smart Factory Market (2030) — Grand View Research</span><span class="mb-label-val">$322B</span></div>
+          <div class="mb-track"><div class="mb-fill" style="width:100%"></div></div>
+        </div>
+        <div class="market-bar">
+          <div class="mb-label"><span class="mb-label-name">Industrial IoT Platform Market (2028) — MarketsandMarkets</span><span class="mb-label-val">$110B</span></div>
+          <div class="mb-track"><div class="mb-fill" style="width:92%"></div></div>
+        </div>
+        <div class="market-bar">
+          <div class="mb-label"><span class="mb-label-name">Predictive Maintenance TAM (2028) — Fortune Business Insights</span><span class="mb-label-val">$23.5B</span></div>
+          <div class="mb-track"><div class="mb-fill" style="width:78%"></div></div>
+        </div>
+        <div class="market-bar">
+          <div class="mb-label"><span class="mb-label-name">Manufacturing AI Market (2028) — IDC / McKinsey</span><span class="mb-label-val">$16.3B</span></div>
+          <div class="mb-track"><div class="mb-fill" style="width:62%"></div></div>
+        </div>
+        <div class="market-bar">
+          <div class="mb-label"><span class="mb-label-name">India Manufacturing AI (2027) — NASSCOM Report</span><span class="mb-label-val">$2.1B</span></div>
+          <div class="mb-track"><div class="mb-fill" style="width:38%"></div></div>
+        </div>
+        <div style="font-family:var(--font-mono);font-size:9px;color:var(--text-3);margin-top:8px;">// CAGR: 32.8% · Sources: MarketsandMarkets, Grand View Research, IDC, NASSCOM 2024</div>
+
+        <div style="margin-top:20px;">
+          <div class="sub-label">Global Industry Research Insights</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="padding:10px 14px;background:var(--bg-2);border-radius:var(--radius);border-left:3px solid var(--primary);font-size:11px;color:var(--text-2);line-height:1.6;">
+              <strong style="color:var(--primary);">McKinsey Global Institute:</strong> AI-enabled manufacturing could generate $1.2–2.0 trillion in value globally by 2030. Plants that digitize operations see 20–30% improvements in throughput.
+            </div>
+            <div style="padding:10px 14px;background:var(--bg-2);border-radius:var(--radius);border-left:3px solid var(--green);font-size:11px;color:var(--text-2);line-height:1.6;">
+              <strong style="color:var(--green);">Deloitte Industry 4.0 Report:</strong> Predictive maintenance can reduce machine downtime by 30–50% and extend machine life by 20–40%, with ROI typically achieved in under 12 months.
+            </div>
+            <div style="padding:10px 14px;background:var(--bg-2);border-radius:var(--radius);border-left:3px solid var(--amber);font-size:11px;color:var(--text-2);line-height:1.6;">
+              <strong style="color:var(--amber);">PwC Digital Factory Survey:</strong> Only 6% of manufacturers have achieved full-scale digital factory implementation globally — representing a massive first-mover opportunity.
+            </div>
+            <div style="padding:10px 14px;background:var(--bg-2);border-radius:var(--radius);border-left:3px solid var(--cyan);font-size:11px;color:var(--text-2);line-height:1.6;">
+              <strong style="color:var(--cyan);">World Economic Forum:</strong> Advanced manufacturing AI could capture up to $3.7T in value for the global economy — quality, supply chain, and energy are the top 3 levers.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Target customers -->
+      <div>
+        <div class="sub-label">Target Customer Segments</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px;display:flex;gap:12px;align-items:flex-start;box-shadow:var(--shadow-sm);">
+            <span style="font-size:22px;margin-top:2px;">🏭</span>
+            <div><div style="font-size:12px;font-weight:700;margin-bottom:3px;">Tier 1 & 2 Auto-Component Manufacturers</div><div style="font-size:10px;color:var(--text-3);font-family:var(--font-mono);">5,000+ plants in India · 3–5 lines each · High IoT adoption</div></div>
+          </div>
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px;display:flex;gap:12px;align-items:flex-start;box-shadow:var(--shadow-sm);">
+            <span style="font-size:22px;margin-top:2px;">💊</span>
+            <div><div style="font-size:12px;font-weight:700;margin-bottom:3px;">Pharmaceutical & API Manufacturers</div><div style="font-size:10px;color:var(--text-3);font-family:var(--font-mono);">Strong compliance + quality digitization need · FDA/GMP requirements</div></div>
+          </div>
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px;display:flex;gap:12px;align-items:flex-start;box-shadow:var(--shadow-sm);">
+            <span style="font-size:22px;margin-top:2px;">⚡</span>
+            <div><div style="font-size:12px;font-weight:700;margin-bottom:3px;">Electronics & FMCG Manufacturing</div><div style="font-size:10px;color:var(--text-3);font-family:var(--font-mono);">High-volume, quality-sensitive, energy-intensive · MES adoption high</div></div>
+          </div>
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px;display:flex;gap:12px;align-items:flex-start;box-shadow:var(--shadow-sm);">
+            <span style="font-size:22px;margin-top:2px;">🏗️</span>
+            <div><div style="font-size:12px;font-weight:700;margin-bottom:3px;">Steel, Cement & Process Industries</div><div style="font-size:10px;color:var(--text-3);font-family:var(--font-mono);">Energy-dominant cost · Highest predictive maintenance ROI</div></div>
+          </div>
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px;display:flex;gap:12px;align-items:flex-start;box-shadow:var(--shadow-sm);">
+            <span style="font-size:22px;margin-top:2px;">🌐</span>
+            <div><div style="font-size:12px;font-weight:700;margin-bottom:3px;">Export-Oriented Manufacturers</div><div style="font-size:10px;color:var(--text-3);font-family:var(--font-mono);">PLI scheme beneficiaries · Quality + OEE critical for global competitiveness</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Revenue Model -->
+    <div class="sub-label">Subscription Revenue Model</div>
+    <div class="revenue-model">
+      <div class="rm-tier">
+        <div class="rm-name">Starter</div>
+        <div><span class="rm-price">₹2.5L</span><span class="rm-period"> /plant/year</span></div>
+        <div class="rm-divider"></div>
+        <div class="rm-feature">OEE BI Dashboards</div>
+        <div class="rm-feature">5 Data Source Connectors (IoT)</div>
+        <div class="rm-feature">Basic Alerting & Reports</div>
+        <div class="rm-feature">1 ML Model (Predictive Maintenance)</div>
+        <div class="rm-feature locked">AI Copilot / SOP Bot</div>
+        <div class="rm-feature locked">Sales Analytics</div>
+        <div class="rm-feature locked">DMAIC / Process Excellence</div>
+        <div class="rm-feature locked">Digital Twin</div>
+      </div>
+      <div class="rm-tier featured">
+        <div class="rm-name">Professional</div>
+        <div><span class="rm-price">₹8L</span><span class="rm-period"> /plant/year</span></div>
+        <div class="rm-divider"></div>
+        <div class="rm-feature">Full BI Suite (OEE, Quality, Cost, Energy)</div>
+        <div class="rm-feature">Unlimited IoT Connectors</div>
+        <div class="rm-feature">6 ML Models incl. Sales Forecasting + CLV</div>
+        <div class="rm-feature">AI Plant Copilot + SOP Bot</div>
+        <div class="rm-feature">Document Validation AI</div>
+        <div class="rm-feature">DMAIC Six Sigma + VSM + Kaizen</div>
+        <div class="rm-feature">Market Basket + Recommendation Engine</div>
+        <div class="rm-feature locked">Digital Twin Simulation</div>
+        <div class="rm-feature locked">HR AI Module</div>
+      </div>
+      <div class="rm-tier">
+        <div class="rm-name">Enterprise</div>
+        <div><span class="rm-price">₹18L+</span><span class="rm-period"> /plant/year</span></div>
+        <div class="rm-divider"></div>
+        <div class="rm-feature">Everything in Professional</div>
+        <div class="rm-feature">Custom ML Model Development</div>
+        <div class="rm-feature">Digital Twin Simulation (Azure)</div>
+        <div class="rm-feature">Multi-plant Analytics Hub</div>
+        <div class="rm-feature">Deep ERP + MES Integration</div>
+        <div class="rm-feature">HR AI (JD, Resume, Onboarding)</div>
+        <div class="rm-feature">Dedicated Data Science Support</div>
+        <div class="rm-feature">White-label Option Available</div>
+      </div>
+    </div>
+
+    <!-- MVP Timeline 180 Days -->
+    <div style="margin-top:40px;">
+      <div class="section-eyebrow" style="margin-bottom:16px;"><span class="dot"></span>180-Day MVP Build Timeline</div>
+      <div style="font-size:14px;color:var(--text-2);margin-bottom:20px;">Structured 6-month roadmap to first paying customer — data foundation first, ML models next, AI & scale last.</div>
+      <div class="timeline-grid">
+        <!-- Phase 1 -->
+        <div class="tl-phase tl-phase-1">
+          <div class="tl-month">MONTHS 1–2</div>
+          <div class="tl-title">Data Foundation</div>
+          <div class="tl-item">Connect 2–3 pilot plant IoT and ERP data sources</div>
+          <div class="tl-item">Build Azure IoT Hub + Azure Data Lake Gen2 pipeline</div>
+          <div class="tl-item">Deploy OEE + Sales BI dashboard in Power BI / Grafana</div>
+          <div class="tl-item">MES integration for production tracking</div>
+          <div class="tl-item">Basic alerting system live for operations team</div>
+          <div class="tl-item">Data quality validation and governance framework</div>
+          <div class="tl-deliverable">▶ DELIVERABLE: Live OEE + Sales BI Dashboard · Azure Connected</div>
+        </div>
+        <!-- Phase 2 -->
+        <div class="tl-phase tl-phase-2">
+          <div class="tl-month">MONTHS 3–4</div>
+          <div class="tl-title">ML Model Development</div>
+          <div class="tl-item">Train Predictive Maintenance model on pilot IoT data</div>
+          <div class="tl-item">Train Defect Prediction model on MES + sensor data</div>
+          <div class="tl-item">Deploy Sales Forecasting (Prophet + ARIMA) on CRM data</div>
+          <div class="tl-item">Market Basket Analysis on order history</div>
+          <div class="tl-item">Deploy ML alerts into BI dashboard via Azure ML</div>
+          <div class="tl-item">Validate accuracy with plant and sales teams</div>
+          <div class="tl-deliverable">▶ DELIVERABLE: 4 Live ML Models · Azure ML Deployed</div>
+        </div>
+        <!-- Phase 3 -->
+        <div class="tl-phase tl-phase-3">
+          <div class="tl-month">MONTHS 5–6</div>
+          <div class="tl-title">AI Implementation & Scale</div>
+          <div class="tl-item">Integrate GenAI Copilot via Azure OpenAI GPT-4</div>
+          <div class="tl-item">Deploy SOP Bot, Document Validation AI, Chatbot</div>
+          <div class="tl-item">Prescriptive action engine + HR AI (JD creation)</div>
+          <div class="tl-item">Process Excellence module (DMAIC + Kaizen + VSM)</div>
+          <div class="tl-item">CLV + Customer Recommendation Engine live</div>
+          <div class="tl-item">Pilot customer demo → sign first 2–3 contracts</div>
+          <div class="tl-deliverable">▶ DELIVERABLE: Full Platform Live · First Paying Customers</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Final Pitch -->
+    <div style="margin-top:36px;padding:28px;background:linear-gradient(135deg,var(--primary-dim),var(--bg-2));border:1px solid var(--primary-border);border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:space-between;gap:24px;">
+      <div>
+        <div style="font-family:var(--font-display);font-size:26px;font-weight:900;color:var(--primary);line-height:1.2;">Every factory we enter saves ₹9.2Cr/year.</div>
+        <div style="font-size:13px;color:var(--text-2);margin-top:8px;max-width:560px;">India has 300,000+ manufacturing plants. We need 0.1% to build a ₹240Cr ARR business. With 32.8% market CAGR and only 6% of plants digitized globally, the opportunity is now.</div>
+        <div style="display:flex;gap:16px;margin-top:14px;">
+          <div style="text-align:center;padding:10px 18px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);">
+            <div style="font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--primary);">300K+</div>
+            <div style="font-size:9px;color:var(--text-3);font-family:var(--font-mono);text-transform:uppercase;font-weight:700;">India Plants</div>
+          </div>
+          <div style="text-align:center;padding:10px 18px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);">
+            <div style="font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--green);">₹240Cr</div>
+            <div style="font-size:9px;color:var(--text-3);font-family:var(--font-mono);text-transform:uppercase;font-weight:700;">ARR @ 0.1%</div>
+          </div>
+          <div style="text-align:center;padding:10px 18px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);">
+            <div style="font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--amber);">32.8%</div>
+            <div style="font-size:9px;color:var(--text-3);font-family:var(--font-mono);text-transform:uppercase;font-weight:700;">Market CAGR</div>
+          </div>
+        </div>
+      </div>
+      <button style="flex-shrink:0;padding:16px 32px;background:var(--primary);color:#fff;border:none;border-radius:var(--radius-lg);font-family:var(--font-display);font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 4px 20px rgba(30,64,175,0.3);transition:all 0.2s;" onmouseover="this.style.transform='translateY(-2px)';this.style.background='#1d3fae'" onmouseout="this.style.transform='';this.style.background='var(--primary)'" onclick="toast('Thank you! Demo request registered. Our team will reach out within 24 hours.')">REQUEST DEMO →</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon">⚡</span>
+  <span id="toastMsg" style="line-height:1.5;"></span>
+</div>
+
+<script>
+function showPage(name, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  if (el) el.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+let toastTimer;
+function toast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3800);
+}
+
+const nlqResponses = {
+  'Why did Line B OEE drop today?': '🤖 AI Analysis: Line B OEE dropped from 88% → 74%. Root cause: Motor-3 IoT vibration anomaly at 09:42 reduced performance by 14%. LSTM predicts bearing inner race spalling — 89% confidence. Recommend PM at 22:00 shift change. Estimated OEE recovery: +12% tomorrow.',
+  'Which machine is most likely to fail this week?': '🤖 Risk Prediction: Highest failure risk — Motor-3 (Line B): 89% probability bearing failure within 18hrs (IoT vibration analysis). Second risk: Hydraulic pump HP-02 (Line E): 82% probability seal failure within 72hrs (IoT pressure fluctuation). Recommend proactive PM on both.',
+  'What is the cost of poor quality this month?': '🤖 COPQ Analysis: Cost of Poor Quality = ₹4,82,000 MTD. External failures ₹1,24,000 · Internal (scrap+rework) ₹2,18,000 · Appraisal ₹84,000 · Prevention ₹56,000. Top driver: Dimensional OOT on Cell-C3 accounts for 38% of COPQ. Fix: Tool change + feed rate reduction to 0.14 mm/rev.',
+  'Recommend actions to improve OEE above 90%': '🤖 OEE Improvement Plan: (1) Fix Motor-3 bearing tonight → +3.2% Availability. (2) SMED on Line A changeover: 42min → 28min → +1.8% Performance. (3) Cell-C3 tool change → +0.6% Quality. Combined projection: 87.4% → 93.0% within 2 weeks. ₹1.8Cr annual value.',
+  'Top 3 energy waste opportunities': '🤖 Energy Waste Analysis — ₹89L annual savings identified: (1) Peak demand avoidance: Delay Line C high-load 45min → ₹42L/year. (2) Compressed air leak Line C pneumatics → ₹24L/year, inspect fittings. (3) Idle machine consumption overnight (12 machines × 8.4kW) → ₹23L/year, auto-shutoff recommended.',
+  'Which customers are at risk of churn?': '🤖 CLV / Churn Analysis: 14 at-risk customer accounts identified. Top 3 critical: (1) Acme Industries — order frequency ↓62% last 60 days, CLV ₹18L. (2) Bharat Components — last order 45 days ago, 3 complaints in Q1. (3) Galaxy Assemblies — switched 40% volume to competitor. Retention actions recommended for ₹38L potential saving.'
+};
+
+function handleNLQ(q) {
+  const input = document.getElementById('nlqInput');
+  const query = q || input.value;
+  if (!query) return;
+  input.value = query;
+  const resp = nlqResponses[query] || '🤖 Processing query: "' + query + '" — Analyzing IoT sensor data, MES production records, Azure ML models, and historical patterns. Generating insight report... Please check the AI insights panel for full analysis.';
+  const respEl = document.getElementById('aiResponse');
+  respEl.style.display = 'block';
+  respEl.innerHTML = '<strong style="color:var(--primary);">ARTIFICX AI Response:</strong><br>' + resp;
+}
+</script>
+</body>
+</html>
